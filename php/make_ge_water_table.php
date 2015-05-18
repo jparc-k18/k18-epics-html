@@ -163,4 +163,35 @@ if($ret11==0){
 echo '</tr>';
 
 echo '</table>';
+
+echo '<br>';
+
+//BFT Air Humidity ---------------------------------------------------------------------
+echo '<table border="1" width="500" cellspacing="0" cellpadding="0" align="left">';
+echo '<caption><br>TENT status</caption>';
+echo '<tr>';
+echo '<td align="center" width="50%">Position</td>';
+echo '<td align="center" width="25%">Temp.(°C)</td>';
+echo '<td align="center" width="25%">Humi.(%)</td>';
+echo '</tr>';
+
+exec("caget -c -w 10 -f 1 -t TENT:BFT:TEMP", $val20, $ret20);
+exec("caget -c -w 10 -f 1 -t TENT:BFT:HUMI", $val21, $ret21);
+
+
+echo '<tr>';
+echo '<td align="center" width="50%">BFT Tent</td>';
+if($ret20==0){
+  echo '<td align="center" width="25%">'.$val20[0].'</td>';
+}else{
+  echo '<td align="center" width="25%">n/a</td>';
+}
+if($ret21==0){
+  echo '<td align="center" width="25%">'.$val21[0].'</td>';
+}else{
+  echo '<td align="center" width="25%">n/a</td>';
+}
+echo '</tr>';
+
+echo '</table>';
 ?>
