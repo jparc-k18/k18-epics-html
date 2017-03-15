@@ -15,29 +15,30 @@ function caget_field_table($PV)
   return $out;
 }
 
-echo '<table border="1" width="500" cellspacing="0" cellpadding="0" align="left">';
-echo '<caption>SKS and D4 Fields</caption>';
+echo '<table border="1" width="600" cellspacing="0" cellpadding="0" align="left">';
+echo '<caption>KURAMA and D4 Fields</caption>';
 echo '<tr>';
 echo '<td align="center" width="50%">Device</td>';
 echo '<td align="center" width="50%">Field (T)</td>';
 echo '</tr>';
 
 print(caget_field_table("D4"));
-print(caget_field_table("SKS"));
+print(caget_field_table("KURAMA"));
 
 echo '</table>';
 
 echo '<br>';
 
 //K18 and ALine Magnet ----------------------------------------------------------------------
-function caget_aline_magnet_table($PV)
+function caget_aline_magnet_table($PV, $NAME="none")
 {
-  exec("caget -w 10 -t ALine:$PV:CSET", $val1, $ret1);
-  exec("caget -w 10 -t ALine:$PV:CMON", $val2, $ret2);
-  exec("caget -w 10 -t ALine:$PV:POL",  $val3, $ret3);
+  exec("caget -w 10 -f 1 -t ALine:$PV:CSET", $val1, $ret1);
+  exec("caget -w 10 -f 1 -t ALine:$PV:CMON", $val2, $ret2);
+  exec("caget -w 10 -f 1 -t ALine:$PV:POL",  $val3, $ret3);
   
   $out  = '<tr>';
-  $out .= '<td align="center" width="31%">'.$PV.'</td>';
+  if($NAME=="none"){ $NAME=$PV; }
+  $out .= '<td align="center" width="31%">'.$NAME.'</td>';
   if($ret1==0){    
     $out .= '<td align="center" width="23%">'.$val1[0].'</td>';
   }else{
@@ -66,9 +67,9 @@ function caget_aline_magnet_table($PV)
 
 function caget_k18_magnet_table($PV)
 {
-  exec("caget -w 10 -t K18:$PV:CSET", $val1, $ret1);
-  exec("caget -w 10 -t K18:$PV:CMON", $val2, $ret2);
-  exec("caget -w 10 -t K18:$PV:POL",  $val3, $ret3);
+  exec("caget -w 10 -f 1 -t K18:$PV:CSET", $val1, $ret1);
+  exec("caget -w 10 -f 1 -t K18:$PV:CMON", $val2, $ret2);
+  exec("caget -w 10 -f 1 -t K18:$PV:POL",  $val3, $ret3);
   
   $out  = '<tr>';
   $out .= '<td align="center" width="31%">'.$PV.'</td>';
@@ -98,17 +99,17 @@ function caget_k18_magnet_table($PV)
   return $out;
 }
 
-echo '<table border="1" width="500" cellspacing="0" cellpadding="0" align="left">';
+echo '<table border="1" width="600" cellspacing="0" cellpadding="0" align="left">';
 echo '<caption><br>ALine and K18 Magnets </caption>';
 echo '<tr>';
 echo '<td align="center" width="31%">Device</td>';
-echo '<td align="center" width="23%">CSET</td>';
-echo '<td align="center" width="23%">CMON</td>';
+echo '<td align="center" width="23%">CSET(A)</td>';
+echo '<td align="center" width="23%">CMON(A)</td>';
 echo '<td align="center" width="23%">POL</td>';
 echo '</tr>';
 
-print(caget_aline_magnet_table("K18D1"));
-print(caget_aline_magnet_table("K11D1"));
+print(caget_aline_magnet_table("K18D1","K1.8D1"));
+print(caget_aline_magnet_table("K11D1","K1.1D1"));
 print(caget_aline_magnet_table("H18"));
 
 print(caget_k18_magnet_table("Q1"));

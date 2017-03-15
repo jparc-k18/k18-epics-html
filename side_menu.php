@@ -4,15 +4,60 @@ print<<<EOF
    <br>
    <br>
    <big id="RealtimeClockArea">&ensp;&ensp;&ensp;Last Update:<br>&ensp;</big>
+   <script type="text/javascript">
+   function set2fig(num){
+     var ret;
+     if( num < 10 ) { ret = "0" + num; }
+     else { ret = num; }
+     return ret;
+   }
+   function showClock(){
+     var nowTime = new Date();
+     var nowYear = nowTime.getFullYear();
+     var nowMonth = set2fig( nowTime.getMonth()+1 );
+     var nowDate = set2fig( nowTime.getDate() );
+     var nowHour = set2fig( nowTime.getHours() );
+     var nowMin = set2fig( nowTime.getMinutes() );
+     var nowSec = set2fig( nowTime.getSeconds() );
+     var msg = "&ensp;&ensp;&ensp;Last Update:<br>" + "&ensp;&ensp;&ensp;" + nowYear+"/"+nowMonth+"/"+nowDate+" "+nowHour + ":" + nowMin + ":" + nowSec;
+     document.getElementById("RealtimeClockArea").innerHTML = msg;
+   }
+   </script>
    <br>
    <br>
    <ul class="sidemenu">
    <li><a href="epics_channel_list.php">EPICS channel list</a></li>
+   <li><a href="acc_status.php">Acc. Status</a></li> 
    <li><a href="magnet.php">Magnets</a></li>
    <li><a href="separator.php">Separators</a></li>
-   <li><a href="ge_water.php">Water/Air</a></li>
-   <li><a href="ge_status.php">Ge Status</a></li>
-   <li><a href="pwo_coolant.php">PWO Coolant</a></li>
+   <li><a href="slit.php">Beam Slits</a></li>
+   <li><a href="temp.php">Air Conditions</a></li>
+   </ul>
+   <br>
+   <ul class="sidemenu">
+   <li> caenhv1
+     <ul>
+       <li><a href="caenhv1-0.php">Slot#0 (BH1)</a></li> 
+     </ul>
+   </li>
+   <li> caenhv2
+     <ul>
+       <li><a href="caenhv2-0.php">Slot#0 (SDC1)</a></li>
+       <li><a href="caenhv2-2.php">Slot#2 (ACs)</a></li>
+       <li><a href="caenhv2-6.php">Slot#6 (BC34)</a></li>
+       <li><a href="caenhv2-13.php">Slot#13 (BH2)</a></li>
+     </ul>
+   </li>
+   <li> caenhv3
+     <ul>
+       <li><a href="caenhv3-8.php">Slot#8 (SDC23)</a></li>
+     </ul>
+   </li>
+   <li> caenhv4
+     <ul>
+       <li><a href="caenhv4-3.php">Slot#3 (TOF)</a></li>
+     </ul>
+   </li>
    </ul>
 EOF;
 ?>

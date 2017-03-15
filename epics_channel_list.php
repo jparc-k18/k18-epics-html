@@ -16,7 +16,7 @@
 <!-- Content -->
 <div id="content">
 <PRE>
-<?php include('channel_list.txt');?>
+<?php include('ch_list/channel_list.txt');?>
 </PRE>
 </div>
 

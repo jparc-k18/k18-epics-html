@@ -17,9 +17,17 @@
 <div id="content">
 <script type="text/javascript">
    function showTable(){
-   $('#RealtimeClockArea').load('epics_table/last_update.html');
-   $('#content').load('epics_table/pwo_coolant_table.html');
-   setTimeout("showTable()",1000);
+   $.ajax({
+     url: 'php/make_caenhv3-11_table.php',
+     success: function(html){
+     document.getElementById("content").innerHTML = html;
+     showClock();
+     },
+     error: function(){
+     document.getElementById("content").innerHTML = 'ERROR!!';
+     }
+   });
+   setTimeout("showTable()",30000);
    }
    showTable();
 </script>

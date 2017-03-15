@@ -12,7 +12,7 @@ a:hover { color: #ff0000; }
 a:active { color: #ff0000; }
 
 #container {
-width: 900px;
+width: 1100px;
 margin: 0 auto;
 background-color: #ffffff;
 border-left: 0px #c0c0c0 solid;
@@ -21,7 +21,7 @@ border-right: 0px #c0c0c0 solid;
 
 #nav {
 float: left;
-width: 300px;
+width: 280px;
 height: 600px;
 }
 
