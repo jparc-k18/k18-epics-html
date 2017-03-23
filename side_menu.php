@@ -59,5 +59,7 @@ print<<<EOF
      </ul>
    </li>
    </ul>
+     &ensp;&ensp;&ensp;<a href="http://k18server.intra.j-parc.jp/e07">back</a>
 EOF;
+  // &ensp;&ensp;&ensp;<a href="javascript::void(0)" onclick="window.history.back()">back</a>
 ?>
