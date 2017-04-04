@@ -6,18 +6,18 @@ function caget_air_table_tr700w($NAME, $PV1, $PV2)
 
   if($PV1 !="") exec("caget -w 10 -f 1 -t $PV1", $val1, $ret1);
   if($PV2 !="") exec("caget -w 10 -f 1 -t $PV2", $val2, $ret2);
-  
+
   $subval1 = split(" ",$val1[0]);
   $subval2 = split(" ",$val2[0]);
 
   $out  = '<tr>';
   $out .= '<td align="center" width="40%">'.$NAME.'</td>';
-  if($ret1==0){    
+  if($ret1==0){
     $out .= '<td align="center" width="20%">'.$subval1[1].'</td>';
   }else{
     $out .= '<td align="center" width="20%">n/a</td>';
   }
-  if($ret2==0){    
+  if($ret2==0){
     $out .= '<td align="center" width="20%">'.$subval2[1].'</td>';
   }else{
     $out .= '<td align="center" width="20%">n/a</td>';
@@ -29,7 +29,7 @@ function caget_air_table_tr700w($NAME, $PV1, $PV2)
   }else{
     $out .= '<td align="center" width="20%">n/a</td>';
   }
-  
+
   $out .= '</tr>';
   return $out;
 }
@@ -46,7 +46,7 @@ echo '</tr>';
 print(caget_air_table_tr700w("BFT Tent", "AIR:BFT_TENT:TEMP", "AIR:BFT_TENT:HUMI"));
 print(caget_air_table_tr700w("BH2 Tent", "AIR:BH2_TENT:TEMP", "AIR:BH2_TENT:HUMI"));
 print(caget_air_table_tr700w("KURAMA Tent", "AIR:KURAMA_TENT:TEMP", "AIR:KURAMA_TENT:HUMI"));
-//print(caget_air_table_tr700w("CH (MPPC Board)", "AIR:CH:TEMP", "AIR:CH:HUMI"));
+print(caget_air_table_tr700w("SCH", "AIR:SCH:TEMP", "AIR:SCH:HUMI"));
 //print(caget_air_table_tr700w("Emulsion Mover", "AIR:EM:TEMP", "AIR:EM:HUMI"));
 echo '</table>';
 
