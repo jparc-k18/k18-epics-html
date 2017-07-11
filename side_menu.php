@@ -27,7 +27,8 @@ print<<<EOF
    <br>
    <ul class="sidemenu">
    <li><a href="epics_channel_list.php">EPICS channel list</a></li>
-   <li><a href="acc_status.php">Acc. Status</a></li> 
+   <li><a href="trend">EPICS trend list</a></li>
+   <li><a href="acc_status.php">Acc. Status</a></li>
    <li><a href="magnet.php">Magnets</a></li>
    <li><a href="separator.php">Separators</a></li>
    <li><a href="slit.php">Beam Slits</a></li>
@@ -37,7 +38,7 @@ print<<<EOF
    <ul class="sidemenu">
    <li> caenhv1
      <ul>
-       <li><a href="caenhv1-0.php">Slot#0 (BH1)</a></li> 
+       <li><a href="caenhv1-0.php">Slot#0 (BH1)</a></li>
      </ul>
    </li>
    <li> caenhv2
@@ -59,6 +60,9 @@ print<<<EOF
      </ul>
    </li>
    </ul>
+   <br/><br/>
+     &ensp;&ensp;&ensp;<a href="print_epics.php" target="_blank">print epics sheet</a>
+   <br/><br/>
      &ensp;&ensp;&ensp;<a href="http://k18server.intra.j-parc.jp/e07">back</a>
 EOF;
   // &ensp;&ensp;&ensp;<a href="javascript::void(0)" onclick="window.history.back()">back</a>

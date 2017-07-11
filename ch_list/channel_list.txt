@@ -1,1 +1,1 @@
-channel_list_e07.txt
+channel_list_e07_2017.txt
