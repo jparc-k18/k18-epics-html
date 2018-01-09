@@ -1,1 +1,1 @@
-channel_list_e07_2017.txt
+channel_list_e40_20180109.txt

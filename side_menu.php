@@ -67,7 +67,7 @@ print<<<EOF
    <br/><br/>
      &ensp;&ensp;&ensp;<a href="print_epics.php" target="_blank">print epics sheet</a>
    <br/><br/>
-     &ensp;&ensp;&ensp;<a href="http://k18server.intra.j-parc.jp/e07">back</a>
+     &ensp;&ensp;&ensp;<a href="http://k18server.intra.j-parc.jp/e40">back</a>
 EOF;
   // &ensp;&ensp;&ensp;<a href="javascript::void(0)" onclick="window.history.back()">back</a>
 ?>
