@@ -34,6 +34,30 @@ function caget_air_table_tr700w($NAME, $PV1, $PV2)
   return $out;
 }
 
+function caget_air_table_gl840($NAME, $PV)
+{
+  $ret=1;
+
+  if($PV !="") exec("caget -w 10 -f 1 -t $PV", $val, $ret);
+
+  $subval = split(" ",$val[0]);
+
+  $out  = '<tr>';
+  $out .= '<td align="center" width="40%">'.$NAME.'</td>';
+  if($ret==0){
+    if($subval[1]==-9999.0){
+      $out .= '<td align="center" bgcolor="#aaaaaa" width="20%">BURNOUT</td>';
+    }else{
+      $out .= '<td align="center" width="20%">'.$subval[1].'</td>';
+    }
+  }else{
+    $out .= '<td align="center" width="20%">n/a</td>';
+  }
+
+  $out .= '</tr>';
+  return $out;
+}
+
 //Air Conditions------------------------------------------------------------------
 echo '<table border="1" width="600" cellspacing="0" cellpadding="0" align="left">';
 echo '<caption>Air Conditions</caption>';
@@ -48,6 +72,37 @@ print(caget_air_table_tr700w("BH2 Tent", "AIR:BH2_TENT:TEMP", "AIR:BH2_TENT:HUMI
 print(caget_air_table_tr700w("KURAMA Tent", "AIR:KURAMA_TENT:TEMP", "AIR:KURAMA_TENT:HUMI"));
 print(caget_air_table_tr700w("SCH", "AIR:SCH:TEMP", "AIR:SCH:HUMI"));
 //print(caget_air_table_tr700w("Emulsion Mover", "AIR:EM:TEMP", "AIR:EM:HUMI"));
+echo '</table>';
+
+echo '<br>';
+
+//BGO Temp.------------------------------------------------------------------
+echo '<table border="1" width="360" cellspacing="0" cellpadding="0" align="left">';
+echo '<caption><br>BGO Temp.</caption>';
+echo '<tr>';
+echo '<td align="center" width="66%">Position</td>';
+echo '<td align="center" width="34%">Temp.(°C)</td>';
+echo '</tr>';
+print(caget_air_table_gl840("BGO CH01",  "BGO:CH1"));
+print(caget_air_table_gl840("BGO CH02",  "BGO:CH2"));
+print(caget_air_table_gl840("BGO CH03",  "BGO:CH3"));
+print(caget_air_table_gl840("BGO CH04",  "BGO:CH4"));
+print(caget_air_table_gl840("BGO CH05",  "BGO:CH5"));
+print(caget_air_table_gl840("BGO CH06",  "BGO:CH6"));
+print(caget_air_table_gl840("BGO CH07",  "BGO:CH7"));
+print(caget_air_table_gl840("BGO CH08",  "BGO:CH8"));
+print(caget_air_table_gl840("BGO CH09",  "BGO:CH9"));
+print(caget_air_table_gl840("BGO CH10", "BGO:CH10"));
+print(caget_air_table_gl840("BGO CH11", "BGO:CH11"));
+print(caget_air_table_gl840("BGO CH12", "BGO:CH12"));
+print(caget_air_table_gl840("BGO CH13", "BGO:CH13"));
+print(caget_air_table_gl840("BGO CH14", "BGO:CH14"));
+print(caget_air_table_gl840("BGO CH15", "BGO:CH15"));
+print(caget_air_table_gl840("BGO CH16", "BGO:CH16"));
+print(caget_air_table_gl840("BGO CH17", "BGO:CH17"));
+print(caget_air_table_gl840("BGO CH18", "BGO:CH18"));
+print(caget_air_table_gl840("BGO CH19", "BGO:CH19"));
+print(caget_air_table_gl840("BGO CH20", "BGO:CH20"));
 echo '</table>';
 
 ?>

@@ -23,13 +23,20 @@ target=(
     make_caenhv2-2_table.php
     make_caenhv2-6_table.php
     make_caenhv2-13_table.php
+    make_caenhv3-0_table.php
+    make_caenhv3-2_table.php
     # make_caenhv3-3_table.php
-    make_caenhv3-8_table.php
+    make_caenhv3-4_table.php
+    make_caenhv3-6_table.php
+    make_caenhv3-9_table.php
+    # make_caenhv3-8_table.php
     # make_caenhv3-11_table.php
-    make_caenhv4-3_table.php
+    make_caenhv3-12_table.php
+    make_caenhv4-2_table.php
+    # make_caenhv4-3_table.php
 )
 
-output=epics_`date +%Y%d%m_%H%M%S`.pdf
+output=epics_`date +%Y%m%d_%H%M%S`.pdf
 
 n=0
 for t in ${target[@]}
@@ -70,9 +77,9 @@ pdfcrop --margins "10 10" tmp_c11-joined-nup.pdf >2
 mv tmp_c11-joined-nup-crop.pdf $output
 
 ls -l $output
-echo
-echo "Print $output"
-lpr -o fit-to-page $output
+# echo
+# echo "Print $output"
+# lpr -o fit-to-page $output
 
 echo
 echo "Deleting tempolary files..."
