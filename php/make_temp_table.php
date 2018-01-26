@@ -46,7 +46,7 @@ function caget_air_table_gl840($NAME, $PV)
   $out .= '<td align="center" width="40%">'.$NAME.'</td>';
   if($ret==0){
     if($subval[1]==-9999.0){
-      $out .= '<td align="center" bgcolor="#aaaaaa" width="20%">BURNOUT</td>';
+      $out .= '<td align="center" width="20%">BURNOUT</td>';
     }else{
       $out .= '<td align="center" width="20%">'.$subval[1].'</td>';
     }
