@@ -1,23 +1,23 @@
 <?php
 function caget_ess_table($NAME, $PV)
 {
-  exec("caget -w 10 -t $NAME:$PV:VSET", $val1, $ret1);
-  exec("caget -w 10 -t $NAME:$PV:VMON", $val2, $ret2);
-  exec("caget -w 10 -t $NAME:$PV:IMON", $val3, $ret3);
-  
+  exec("caget -w 1 -t $NAME:$PV:VSET", $val1, $ret1);
+  exec("caget -w 1 -t $NAME:$PV:VMON", $val2, $ret2);
+  exec("caget -w 1 -t $NAME:$PV:IMON", $val3, $ret3);
+
   $out  = '<tr>';
   $out .= '<td align="center" width="31%">'.$PV.'</td>';
-  if($ret1==0){    
+  if($ret1==0){
     $out .= '<td align="center" width="23%">'.$val1[0].'</td>';
   }else{
     $out .= '<td align="center" width="23%">n/a</td>';
   }
-  if($ret2==0){    
+  if($ret2==0){
     $out .= '<td align="center" width="23%">'.$val2[0].'</td>';
   }else{
     $out .= '<td align="center" width="23%">n/a</td>';
   }
-  if($ret3==0){    
+  if($ret3==0){
     $out .= '<td align="center" width="23%">'.$val3[0].'</td>';
   }else{
     $out .= '<td align="center" width="23%">n/a</td>';

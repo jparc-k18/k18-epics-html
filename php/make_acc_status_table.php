@@ -1,11 +1,11 @@
 <?php
 function caget_table($PV, $NAME)
 {
-  exec("caget -w 10 -f 2 -t $PV", $val, $ret);
-  
+  exec("caget -w 1 -f 2 -t $PV", $val, $ret);
+
   $out  = '<tr>';
   $out .= '<td align="center" width="50%">'.$NAME.'</td>';
-  if($ret==0 && $val[0]!=-9999){    
+  if($ret==0 && $val[0]!=-9999){
     $out .= '<td align="center" width="50%">'.$val[0].'</td>';
   }else{
     $out .= '<td align="center" width="50%">n/a</td>';
@@ -17,10 +17,10 @@ function caget_table($PV, $NAME)
 function caget_table2($PV, $NAME)
 {
   exec("caget -w 10 -f 1 -t $PV", $val, $ret);
-  
+
   $out  = '<tr>';
   $out .= '<td align="center" width="50%">'.$NAME.'</td>';
-  if($ret==0 && $val[0]!=-9999){    
+  if($ret==0 && $val[0]!=-9999){
     $out .= '<td align="center" width="50%">'.sprintf('%.1e',$val[0]).'</td>';
   }else{
     $out .= '<td align="center" width="50%">n/a</td>';
@@ -32,10 +32,10 @@ function caget_table2($PV, $NAME)
 function caget_table3($PV, $NAME)
 {
   exec("caget -w 10 -t $PV", $val, $ret);
-  
+
   $out  = '<tr>';
   $out .= '<td align="center" width="50%">'.$NAME.'</td>';
-  if($ret==0 && $val[0]!=-9999){    
+  if($ret==0 && $val[0]!=-9999){
     $out .= '<td align="center" width="50%">'.$val[0].'</td>';
   }else{
     $out .= '<td align="center" width="50%">n/a</td>';
@@ -47,10 +47,10 @@ function caget_table3($PV, $NAME)
 function caget_table4($PV, $NAME)
 {
   exec("caget -w 10 -f 3 -t $PV", $val, $ret);
-  
+
   $out  = '<tr>';
   $out .= '<td align="center" width="50%">'.$NAME.'</td>';
-  if($ret==0 && $val[0]!=-9999){    
+  if($ret==0 && $val[0]!=-9999){
     $out .= '<td align="center" width="50%">'.$val[0].'</td>';
   }else{
     $out .= '<td align="center" width="50%">n/a</td>';

@@ -2,11 +2,11 @@
 function caget_zrrx45_table($PV, $CH, $NAME)
 {
   $ret1=1;
-  exec("caget -w 10 -f 1 -t $PV", $val1, $ret1);
+  exec("caget -w 1 -f 1 -t $PV", $val1, $ret1);
   $out  = '<tr>';
   $out .= '<td align="center" width="25%">'.$CH.'</td>';
   $out .= '<td align="center" width="50%">'.$NAME.'</td>';
-  if($ret1==0){    
+  if($ret1==0){
     $out .= '<td align="center" width="25%">'.$val1[0].'</td>';
   }else{
     $out .= '<td align="center" width="25%">n/a</td>';

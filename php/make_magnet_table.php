@@ -2,11 +2,11 @@
 //SKSD4 Fields ---------------------------------------------------------------------------
 function caget_field_table($PV)
 {
-  exec("caget -w 10 -f 6 -t $PV:Field", $val1, $ret1);
-  
+  exec("caget -w 1 -f 6 -t $PV:Field", $val1, $ret1);
+
   $out  = '<tr>';
   $out .= '<td align="center" width="50%">'.$PV.'</td>';
-  if($ret1==0){    
+  if($ret1==0){
     $out .= '<td align="center" width="50%">'.$val1[0].'</td>';
   }else{
     $out .= '<td align="center" width="50%">n/a</td>';
@@ -35,16 +35,16 @@ function caget_aline_magnet_table($PV, $NAME="none")
   exec("caget -w 10 -f 1 -t ALine:$PV:CSET", $val1, $ret1);
   exec("caget -w 10 -f 1 -t ALine:$PV:CMON", $val2, $ret2);
   exec("caget -w 10 -f 1 -t ALine:$PV:POL",  $val3, $ret3);
-  
+
   $out  = '<tr>';
   if($NAME=="none"){ $NAME=$PV; }
   $out .= '<td align="center" width="31%">'.$NAME.'</td>';
-  if($ret1==0){    
+  if($ret1==0){
     $out .= '<td align="center" width="23%">'.$val1[0].'</td>';
   }else{
     $out .= '<td align="center" width="23%">n/a</td>';
   }
-  if($ret2==0){    
+  if($ret2==0){
     $out .= '<td align="center" width="23%">'.$val2[0].'</td>';
   }else{
     $out .= '<td align="center" width="23%">n/a</td>';
@@ -70,15 +70,15 @@ function caget_k18_magnet_table($PV)
   exec("caget -w 10 -f 1 -t K18:$PV:CSET", $val1, $ret1);
   exec("caget -w 10 -f 1 -t K18:$PV:CMON", $val2, $ret2);
   exec("caget -w 10 -f 1 -t K18:$PV:POL",  $val3, $ret3);
-  
+
   $out  = '<tr>';
   $out .= '<td align="center" width="31%">'.$PV.'</td>';
-  if($ret1==0){    
+  if($ret1==0){
     $out .= '<td align="center" width="23%">'.$val1[0].'</td>';
   }else{
     $out .= '<td align="center" width="23%">n/a</td>';
   }
-  if($ret2==0){    
+  if($ret2==0){
     $out .= '<td align="center" width="23%">'.$val2[0].'</td>';
   }else{
     $out .= '<td align="center" width="23%">n/a</td>';

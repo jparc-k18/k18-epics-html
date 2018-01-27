@@ -1,28 +1,28 @@
 <?php
 function caget_ifhv_table()
 {
-  exec("caget -w 10 -f 1 -t SLIT:IFH:LEFT", $val1, $ret1);
-  exec("caget -w 10 -f 1 -t SLIT:IFH:RIGHT", $val2, $ret2);
-  exec("caget -w 10 -f 1 -t SLIT:IFV:UPPER", $val3, $ret3);
-  exec("caget -w 10 -f 1 -t SLIT:IFV:LOWER", $val4, $ret4);
-  
+  exec("caget -w 1 -f 1 -t SLIT:IFH:LEFT", $val1, $ret1);
+  exec("caget -w 1 -f 1 -t SLIT:IFH:RIGHT", $val2, $ret2);
+  exec("caget -w 1 -f 1 -t SLIT:IFV:UPPER", $val3, $ret3);
+  exec("caget -w 1 -f 1 -t SLIT:IFV:LOWER", $val4, $ret4);
+
   $out  = '<tr>';
-  if($ret1==0){    
+  if($ret1==0){
     $out .= '<td align="center" width="25%">'.$val1[0].'</td>';
   }else{
     $out .= '<td align="center" width="25%">n/a</td>';
   }
-  if($ret2==0){    
+  if($ret2==0){
     $out .= '<td align="center" width="25%">'.$val2[0].'</td>';
   }else{
     $out .= '<td align="center" width="25%">n/a</td>';
   }
-  if($ret3==0){    
+  if($ret3==0){
     $out .= '<td align="center" width="25%">'.$val3[0].'</td>';
   }else{
     $out .= '<td align="center" width="25%">n/a</td>';
   }
-  if($ret4==0){    
+  if($ret4==0){
     $out .= '<td align="center" width="25%">'.$val4[0].'</td>';
   }else{
     $out .= '<td align="center" width="25%">n/a</td>';
@@ -35,14 +35,14 @@ function caget_mom_table()
 {
   exec("caget -w 10 -f 1 -t SLIT:MOM:LEFT", $val1, $ret1);
   exec("caget -w 10 -f 1 -t SLIT:MOM:RIGHT", $val2, $ret2);
- 
+
   $out  = '<tr>';
-  if($ret1==0){    
+  if($ret1==0){
     $out .= '<td align="center" width="50%">'.$val1[0].'</td>';
   }else{
     $out .= '<td align="center" width="50%">n/a</td>';
   }
-  if($ret2==0){    
+  if($ret2==0){
     $out .= '<td align="center" width="50%">'.$val2[0].'</td>';
   }else{
     $out .= '<td align="center" width="50%">n/a</td>';
@@ -57,24 +57,24 @@ function caget_mass_table()
   exec("caget -w 10 -f 2 -t SLIT:MASS1:LOWER", $val2, $ret2);
   exec("caget -w 10 -f 2 -t SLIT:MASS2:UPPER", $val3, $ret3);
   exec("caget -w 10 -f 2 -t SLIT:MASS2:LOWER", $val4, $ret4);
-  
+
   $out  = '<tr>';
-  if($ret1==0){    
+  if($ret1==0){
     $out .= '<td align="center" width="25%">'.$val1[0].'</td>';
   }else{
     $out .= '<td align="center" width="25%">n/a</td>';
   }
-  if($ret2==0){    
+  if($ret2==0){
     $out .= '<td align="center" width="25%">'.$val2[0].'</td>';
   }else{
     $out .= '<td align="center" width="25%">n/a</td>';
   }
-  if($ret3==0){    
+  if($ret3==0){
     $out .= '<td align="center" width="25%">'.$val3[0].'</td>';
   }else{
     $out .= '<td align="center" width="25%">n/a</td>';
   }
-  if($ret4==0){    
+  if($ret4==0){
     $out .= '<td align="center" width="25%">'.$val4[0].'</td>';
   }else{
     $out .= '<td align="center" width="25%">n/a</td>';

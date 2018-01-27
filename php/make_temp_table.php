@@ -4,8 +4,8 @@ function caget_air_table_tr700w($NAME, $PV1, $PV2)
   $ret1=1;
   $ret2=1;
 
-  if($PV1 !="") exec("caget -w 10 -f 1 -t $PV1", $val1, $ret1);
-  if($PV2 !="") exec("caget -w 10 -f 1 -t $PV2", $val2, $ret2);
+  if($PV1 !="") exec("caget -w 1 -f 1 -t $PV1", $val1, $ret1);
+  if($PV2 !="") exec("caget -w 1 -f 1 -t $PV2", $val2, $ret2);
 
   $subval1 = split(" ",$val1[0]);
   $subval2 = split(" ",$val2[0]);
