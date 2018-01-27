@@ -38,7 +38,7 @@ function caget_air_table_gl840($NAME, $PV)
 {
   $ret=1;
 
-  if($PV !="") exec("caget -w 10 -f 1 -t $PV", $val, $ret);
+  if($PV !="") exec("caget -w 1 -f 1 -t $PV", $val, $ret);
 
   $subval = split(" ",$val[0]);
 
