@@ -32,6 +32,7 @@ print<<<EOF
    <li><a href="separator.php">Separators</a></li>
    <li><a href="slit.php">Beam Slits</a></li>
    <li><a href="temp.php">Air Conditions</a></li>
+   <li><a href="mppc.php">MPPC Bias Control</a></li>
    </ul>
    <br>
    <ul class="sidemenu">
