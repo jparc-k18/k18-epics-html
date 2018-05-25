@@ -2,10 +2,12 @@
 function get_state($PV)
 {
   exec("caget -w 1 -t $PV", $val, $ret);
-  if($ret==0 && $val[0]==1){
-    return '<font color="red">ON</font>';
-  }else if($ret==0 && $val[0]==0){
+  if($ret==0 && $val[0]==0){
     return 'OFF';
+  }else if($ret==0 && $val[0]==1){
+    return '<font color="red">ON</font>';
+  }else if($ret==0 && $val[0]==2){
+    return '<font color="green">ON?</font>';
   }else{
     return '<font color="blue">UNKNOWN</font>';
   }
