@@ -26,6 +26,21 @@ function caget_ess_table($NAME, $PV)
   return $out;
 }
 
+function caget_ccg_table($NAME)
+{
+  exec("caget -w 1 -t $NAME:CCG", $val1, $ret1);
+
+  $out  = '<tr>';
+  $out .= '<td align="center" width="31%">'.$NAME.'</td>';
+  if($ret1==0){
+    $out .= '<td align="center" width="69%">'.$val1[0].'</td>';
+  }else{
+    $out .= '<td align="center" width="69%">n/a</td>';
+  }
+  $out .= '</tr>';
+  return $out;
+}
+
 // K1.8 ESS1 ---------------------------------------------------------------------------------
 echo '<table border="1" width="600" cellspacing="0" cellpadding="0" align="left">';
 echo '<caption>K1.8 ESS1 Status</caption>';
@@ -57,5 +72,16 @@ print(caget_ess_table("ESS2", "POS"));
 print(caget_ess_table("ESS2", "NEG"));
 
 echo '</table>';
+echo '<br>';
+
+// K1.8 ESS Vacuum Status ----------------------------------------------------------------
+echo '<table border="1" width="600" cellspacing="0" cellpadding="0" align="left">';
+echo '<caption><br>K1.8 ESS Vacuum Status</caption>';
+
+print(caget_ccg_table("ESS1"));
+print(caget_ccg_table("ESS2"));
+
+echo '</table>';
 
 ?>
+

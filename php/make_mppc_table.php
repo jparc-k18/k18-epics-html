@@ -5,18 +5,18 @@ function get_state($PV)
   if($ret==0 && $val[0]==0){
     return 'OFF';
   }else if($ret==0 && $val[0]==1){
-    return '<font color="red">ON</font>';
+    return 'ON';
   }else if($ret==0 && $val[0]==2){
-    return '<font color="green">ON?</font>';
+    return 'ON?';
   }else{
-    return '<font color="blue">UNKNOWN</font>';
+    return 'UNKNOWN';
   }
 }
 
 function caget_mppc($PV)
 {
   exec("caget -w 1 -f 1 -t $PV", $val, $ret);
-  if($ret==0 && $val[0]==-9999){
+  if($ret==0 && $val[0]==-999.9){
     return "n/a";
   }else{
     return $val[0];
@@ -26,8 +26,14 @@ function caget_mppc($PV)
 function caget_mppc_table($NAME, $IP)
 {
   $out .= '<table border="1" width="600" cellspacing="0" cellpadding="0" align="top">';
-  $out .= '<caption>MPPC Bias Control<br>'.$NAME.' ( '.$IP.' ) ';
-  $out .= 'Pw='.get_state("MPPC:$NAME:BOARD").'</caption>';
+  $out .= '<caption>MPPC Bias Control<br>'.$NAME.' ( '.$IP.' ) Pw=';
+  $state = get_state("MPPC:$NAME:BOARD");
+  if($state == "ON"){
+    $out .= '<font color="red">';
+  }else{
+    $out .= '<font>';
+  }
+  $out .= $state.'</font></caption>';
   $out .= '<tr>';
   $out .= '<td align="center" width="10%">CH</td>';
   $out .= '<td align="center" width="10%">Power</td>';
@@ -39,7 +45,16 @@ function caget_mppc_table($NAME, $IP)
   for($i = 0; $i<=7; $i++){
     $out .= '<tr>';
     $out .= '<td align="center" width="10%">'.$i.'</td>';
-    $out .= '<td align="center" width="10%">'.get_state("MPPC:$NAME:CH$i:STAT").'</td>';
+    $state = get_state("MPPC:$NAME:CH$i:STAT");
+    if($state == "ON"){
+      $out .= '<td align="center" bgcolor="red" width="10%">'.$state.'</td>';
+    }else if($state == "ON?"){
+      $out .= '<td align="center" bgcolor="yellow" width="10%">'.$state.'</td>';
+    }else if($state == "UNKOWN"){
+      $out .= '<td align="center" bgcolor="gray" width="10%">'.$state.'</td>';
+    }else{
+      $out .= '<td align="center" width="10%">'.$state.'</td>';
+    }
     $out .= '<td align="center" width="10%">'.caget_mppc("MPPC:$NAME:CH$i:VSET").'</td>';
     $out .= '<td align="center" width="10%">'.caget_mppc("MPPC:$NAME:CH$i:VMON").'</td>';
     $out .= '<td align="center" width="10%">'.caget_mppc("MPPC:$NAME:CH$i:IMON").'</td>';

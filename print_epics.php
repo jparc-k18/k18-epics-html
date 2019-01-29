@@ -7,10 +7,11 @@
    <body>
    <h2><b>Print Epics</b></h2>
    <PRE>
-   <?php
+<?php
    echo "\n";
-echo shell_exec("sh print_epics.sh");
-echo "\n";
+   #echo shell_exec("sh print/pdfcrop.sh make_mppc_table.php");
+   echo shell_exec("sh print_check.sh");
+   echo "\n";
 ?>
 <p><a href="#" onClick="window.close();">Close</a></p>
 </PRE>
