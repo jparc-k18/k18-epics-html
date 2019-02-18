@@ -23,9 +23,9 @@ function caget_mppc($PV)
   }
 }
 
-function caget_mppc_table($NAME, $IP)
+function caget_mppc_table($NAME, $IP, $DEVICE)
 {
-  $out .= '<table border="1" width="600" cellspacing="0" cellpadding="0" align="top">';
+  $out .= '<table border="1" width="700" cellspacing="0" cellpadding="0" align="top">';
   $out .= '<caption>MPPC Bias Control<br>'.$NAME.' ( '.$IP.' ) Pw=';
   $state = get_state("MPPC:$NAME:BOARD");
   if($state == "ON"){
@@ -36,15 +36,17 @@ function caget_mppc_table($NAME, $IP)
   $out .= $state.'</font></caption>';
   $out .= '<tr>';
   $out .= '<td align="center" width="10%">CH</td>';
+  $out .= '<td align="center" width="20%">Device</td>';
   $out .= '<td align="center" width="10%">Power</td>';
-  $out .= '<td align="center" width="20%">VSet(V)</td>';
-  $out .= '<td align="center" width="20%">VMon(V)</td>';
-  $out .= '<td align="center" width="20%">IMon(uA)</td>';
-  $out .= '<td align="center" width="20%">Temp.(°C)</td>';
+  $out .= '<td align="center" width="15%">VSet(V)</td>';
+  $out .= '<td align="center" width="15%">VMon(V)</td>';
+  $out .= '<td align="center" width="15%">IMon(uA)</td>';
+  $out .= '<td align="center" width="15%">Temp.(°C)</td>';
   $out .= '</tr>';
   for($i = 0; $i<=7; $i++){
     $out .= '<tr>';
     $out .= '<td align="center" width="10%">'.$i.'</td>';
+    $out .= '<td align="center" width="20%">'.$DEVICE[$i].'</td>';
     $state = get_state("MPPC:$NAME:CH$i:STAT");
     if($state == "ON"){
       $out .= '<td align="center" bgcolor="red" width="10%">'.$state.'</td>';
@@ -68,7 +70,11 @@ function caget_mppc_table($NAME, $IP)
 }
 
 // MPPC Bias Control ------------------------------------------------------------------
-print(caget_mppc_table("SFT", "192.168.30.80"));
-print(caget_mppc_table("CFT", "192.168.30.82"));
+print(caget_mppc_table("SFT", "192.168.30.80",
+		       array("SFT-X", "SFT-UV", "PiID", "SCH 01-16",
+			     "SCH 17-64", "FHT1-UD", "FHT2-U", "FHT2-D")));
+print(caget_mppc_table("CFT", "192.168.30.82",
+		       array("CFT-PHI1", "CFT-U1", "CFT-PHI2", "CFT-V2",
+			     "CFT-PHI3", "CFT-U3", "CFT-PHI4", "CFT-V4")));
 
 ?>
