@@ -15,7 +15,7 @@ function get_state($PV)
 
 function caget_mppc($PV)
 {
-  exec("caget -w 1 -f 1 -t $PV", $val, $ret);
+  exec("caget -w 1 -f 2 -t $PV", $val, $ret);
   if($ret==0 && $val[0]==-999.9){
     return "n/a";
   }else{
