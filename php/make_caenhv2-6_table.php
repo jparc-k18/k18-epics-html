@@ -2,7 +2,9 @@
 require "caget_caenhv.php";
 
 echo '<table border="1" width="700" cellspacing="0" cellpadding="0" align="left">';
-echo '<caption>CAEN HV Crate#2 Slot#6 <br> Mod. A1832 12Ch Neg. 6KV 200uA</caption>';
+echo '<caption>CAEN HV Crate#2 Slot#6 BdStatus=';
+print(caget_board_status(2, 6));
+echo '<br> Mod. A1832 12Ch Neg. 6KV 200uA</caption>';
 echo '<tr>';
 echo '<td align="center" width="10%">Ch</td>';
 echo '<td align="center" width="20%">Device</td>';
