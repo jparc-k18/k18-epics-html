@@ -7,7 +7,7 @@ function get_state($PV)
   }else if($ret==0 && $val[0]==1){
     return 'ON';
   }else if($ret==0 && $val[0]==2){
-    return 'ON?';
+    return 'NOUPDATE';
   }else{
     return 'UNKNOWN';
   }
@@ -27,13 +27,13 @@ function caget_mppc_table($NAME, $IP, $DEVICE)
 {
   $out .= '<table border="1" width="700" cellspacing="0" cellpadding="0" align="top">';
   $out .= '<caption>MPPC Bias Control<br>'.$NAME.' ( '.$IP.' ) Pw=';
-  $state = get_state("MPPC:$NAME:BOARD");
-  if($state == "ON"){
+  $bdstate = get_state("MPPC:$NAME:BOARD");
+  if($bdstate == "ON"){
     $out .= '<font color="red">';
   }else{
     $out .= '<font>';
   }
-  $out .= $state.'</font></caption>';
+  $out .= $bdstate.'</font></caption>';
   $out .= '<tr>';
   $out .= '<td align="center" width="10%">CH</td>';
   $out .= '<td align="center" width="20%">Device</td>';
@@ -50,8 +50,9 @@ function caget_mppc_table($NAME, $IP, $DEVICE)
     $state = get_state("MPPC:$NAME:CH$i:STAT");
     if($state == "ON"){
       $out .= '<td align="center" bgcolor="red" width="10%">'.$state.'</td>';
-    }else if($state == "ON?"){
-      $out .= '<td align="center" bgcolor="yellow" width="10%">'.$state.'</td>';
+      if($state == "NOUPDATE"){
+        $out .= '<td align="center" bgcolor="yellow" width="10%">'.$state.'</td>';
+      }
     }else if($state == "UNKOWN"){
       $out .= '<td align="center" bgcolor="gray" width="10%">'.$state.'</td>';
     }else{
