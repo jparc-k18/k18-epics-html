@@ -34,6 +34,41 @@ function caget_air_table_tr700w($NAME, $PV1, $PV2)
   return $out;
 }
 
+function caget_air_table_tr72nw($NAME, $PV1, $PV2)
+{
+  $ret1=1;
+  $ret2=1;
+
+  if($PV1 !="") exec("caget -w 1 -f 1 -t $PV1", $val1, $ret1);
+  if($PV2 !="") exec("caget -w 1 -f 1 -t $PV2", $val2, $ret2);
+
+  $subval1 = split(" ",$val1[0]);
+  $subval2 = split(" ",$val2[0]);
+
+  $out  = '<tr>';
+  $out .= '<td align="center" width="40%">'.$NAME.'</td>';
+  if($ret1==0){
+    $out .= '<td align="center" width="20%">'.$subval1[0].'</td>';
+  }else{
+    $out .= '<td align="center" width="20%">n/a</td>';
+  }
+  if($ret2==0){
+    $out .= '<td align="center" width="20%">'.$subval2[0].'</td>';
+  }else{
+    $out .= '<td align="center" width="20%">n/a</td>';
+  }
+  if($ret1==0 && $ret2==0){
+    $ews = $subval2[0]*0.01*exp(17.502*$subval1[0]/(240.9+$subval1[0]));
+    $dp  = (240.9*log($ews))/(17.5-log($ews));
+    $out .= '<td align="center" width="20%">'.sprintf('%0.1f',$dp).'</td>';
+  }else{
+    $out .= '<td align="center" width="20%">n/a</td>';
+  }
+
+  $out .= '</tr>';
+  return $out;
+}
+
 function caget_air_table_gl840($NAME, $PV)
 {
   $ret=1;
@@ -71,7 +106,7 @@ print(caget_air_table_tr700w("BFT Tent", "AIR:BFT_TENT:TEMP", "AIR:BFT_TENT:HUMI
 print(caget_air_table_tr700w("BH2 Tent", "AIR:BH2_TENT:TEMP", "AIR:BH2_TENT:HUMI"));
 print(caget_air_table_tr700w("KURAMA Tent", "AIR:KURAMA_TENT:TEMP", "AIR:KURAMA_TENT:HUMI"));
 print(caget_air_table_tr700w("SCH", "AIR:SCH:TEMP", "AIR:SCH:HUMI"));
-//print(caget_air_table_tr700w("Emulsion Mover", "AIR:EM:TEMP", "AIR:EM:HUMI"));
+print(caget_air_table_tr72nw("HypTPC", "AIR:TPC:TEMP", "AIR:TPC:HUMI"));
 echo '</table>';
 
 echo '<br>';
