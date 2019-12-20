@@ -22,49 +22,73 @@ function caget_gas_table($NAME, $PV)
 }
 
 //_____________________________________________________________________________
-function caget_flow_table($NAME, $PV1, $PV2, $PV3)
+function caget_flow_status($PV)
+{
+  $out = '<caption><br>Mass Flow Controller  Status=';
+  $ret=1;
+  if($PV !="") exec("caget -w 1 -t $PV", $val, $ret);
+  $subval = split(" ",$val[0]);
+  if($ret==0 and $subval[0]>=0){
+    $status = ((int)$subval[0]>>2)&1;
+    if($status==0){
+      $out .= 'OFF';
+    }else if($status==1){
+      $out .= '<font color="green">OK</font>';
+    }
+    $out .= ' Valve=';
+    $valve = ((int)$subval[0]&3);
+    if($valve==0){
+      $out .= 'Close';
+    }else if($valve==1){
+      $out .= '<font color="green">Controlled</font>';
+    }else if($valve==2){
+      $out .= '<font color="red">Open</font>';
+    }
+  }else{
+    $out .= '<font color="red">UNKNOWN'.$PV.'</font>';
+  }
+  $out .= '</caption>';
+  return $out;
+}
+
+//_____________________________________________________________________________
+function caget_flow_table($NAME, $PV1, $PV2, $PV3, $PV4)
 {
   $ret1=1;
   $ret2=1;
   $ret3=1;
-  if($PV1 !="") exec("caget -w 1 -f 1 -t $PV1", $val1, $ret1);
-  if($PV2 !="") exec("caget -w 1 -f 1 -t $PV2", $val2, $ret2);
+  $ret4=1;
+  if($PV1 !="") exec("caget -w 1 -t $PV1", $val1, $ret1);
+  if($PV2 !="") exec("caget -w 1 -t $PV2", $val2, $ret2);
   if($PV3 !="") exec("caget -w 1 -f 1 -t $PV3", $val3, $ret3);
+  if($PV4 !="") exec("caget -w 1 -f 2 -t $PV4", $val4, $ret4);
 
   $subval1 = split(" ",$val1[0]);
   $subval2 = split(" ",$val2[0]);
   $subval3 = split(" ",$val3[0]);
+  $subval4 = split(" ",$val4[0]);
 
   $out  = '<tr>';
-  $out .= '<td align="center" width="20%">'.$NAME.'</td>';
-  if($ret1==0){
-    $out .= '<td align="center" width="24%">'.$subval1[0].'</td>';
+  $out .= '<td align="center" width="16%">'.$NAME.'</td>';
+  if($ret1==0 and $subval1[0]>=0){
+    $out .= '<td align="center" width="22%">'.$subval1[0].'</td>';
   }else{
-    $out .= '<td align="center" width="24%">n/a</td>';
+    $out .= '<td align="center" width="22%">n/a</td>';
   }
-  if($ret2==0){
-    $out .= '<td align="center" width="24%">'.$subval2[0].'</td>';
+  if($ret2==0 and $subval2[0]>=0){
+    $out .= '<td align="center" width="22%">'.$subval2[0].'</td>';
   }else{
-    $out .= '<td align="center" width="24%">n/a</td>';
+    $out .= '<td align="center" width="22%">n/a</td>';
   }
-  if($ret3==0){
-    $status = ((int)$subval3[0]>>2)&1;
-    if($status==0){
-      $out .= '<td align="center" width="16%">OFF</td>';
-    }else if($status==1){
-      $out .= '<td align="center" width="16%"><font color="green">OK</font></td>';
-    }
-    $valve = ((int)$subval3[0]&3);
-    if($valve==0){
-      $out .= '<td align="center" width="16%">Close</td>';
-    }else if($valve==1){
-      $out .= '<td align="center" width="16%"><font color="green">Controlled</font></td>';
-    }else if($valve==2){
-      $out .= '<td align="center" width="16%"><font color="red">Open</font></td>';
-    }
+  if($ret3==0 and $subval3[0]>=0){
+    $out .= '<td align="center" width="20%">'.$subval3[0].'</td>';
   }else{
-    $out .= '<td align="center" width="16%">n/a</td>';
-    $out .= '<td align="center" width="16%">n/a</td>';
+    $out .= '<td align="center" width="20%">n/a</td>';
+  }
+  if($ret4==0 and $subval4[0]>=0){
+    $out .= '<td align="center" width="20%">'.$subval4[0].'</td>';
+  }else{
+    $out .= '<td align="center" width="20%">n/a</td>';
   }
   $out .= '</tr>';
   return $out;
@@ -75,7 +99,7 @@ echo '<table border="1" width="600" cellspacing="0" cellpadding="0" align="left"
 echo '<caption><br>Gas Conditions</caption>';
 echo '<tr>';
 echo '<td align="center" width="31%">Name</td>';
-echo '<td align="center" width="69%">Differential Pressure [Pa]</td>';
+echo '<td align="center" width="69%">Differential Pressure (Pa)</td>';
 echo '</tr>';
 print(caget_gas_table("SDC2", "GAS:SDC2:DIFP"));
 print(caget_gas_table("SDC3", "GAS:SDC3:DIFP"));
@@ -85,15 +109,16 @@ echo '<br>';
 
 // Mass Flow Controller  ______________________________________________________
 echo '<table border="1" width="600" cellspacing="0" cellpadding="0" align="left">';
-echo '<caption><br>Mass Flow Controller</caption>';
+print(caget_flow_status("GAS:TPC:STAT"));
 echo '<tr>';
-echo '<td align="center" width="20%">Name</td>';
-echo '<td align="center" width="24%">FSet [cc/min]</td>';
-echo '<td align="center" width="24%">FMon [cc/min]</td>';
-echo '<td align="center" width="16%">Status</td>';
-echo '<td align="center" width="16%">Valve</td>';
+echo '<td align="center" width="16%">Name</td>';
+echo '<td align="center" width="22%">FSet (cc/min)</td>';
+echo '<td align="center" width="22%">FMon (cc/min)</td>';
+echo '<td align="center" width="20%">VCur (%)</td>';
+echo '<td align="center" width="20%">FTot (L)</td>';
 echo '</tr>';
-print(caget_flow_table("TPC", "GAS:TPC:FSET", "GAS:TPC:FMON", "GAS:TPC:STAT"));
+print(caget_flow_table("TPC", "GAS:TPC:FSET", "GAS:TPC:FMON",
+		       "GAS:TPC:VCUR", "GAS:TPC:FTOT"));
 echo '</table>';
 
 ?>
