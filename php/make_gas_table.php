@@ -103,6 +103,7 @@ echo '<td align="center" width="69%">Differential Pressure (Pa)</td>';
 echo '</tr>';
 print(caget_gas_table("SDC2", "GAS:SDC2:DIFP"));
 print(caget_gas_table("SDC3", "GAS:SDC3:DIFP"));
+print(caget_gas_table("TPC", "GAS:TPC:DIFP"));
 echo '</table>';
 
 echo '<br>';
