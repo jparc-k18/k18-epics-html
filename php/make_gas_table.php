@@ -1,20 +1,28 @@
 <?php
 
 //_____________________________________________________________________________
-function caget_gas_table($NAME, $PV)
+function caget_gas_table($NAME, $PV1, $PV2)
 {
-  $ret=1;
+  $ret1=1;
+  $ret2=1;
 
-  if($PV !="") exec("caget -w 1 -f 1 -t $PV", $val, $ret);
+  if($PV1 !="") exec("caget -w 1 -f 1 -t $PV1", $val1, $ret1);
+  if($PV2 !="") exec("caget -w 1 -f 1 -t $PV2", $val2, $ret2);
 
-  $subval = split(" ",$val[0]);
+  $subval1 = split(" ",$val1[0]);
+  $subval2 = split(" ",$val2[0]);
 
   $out  = '<tr>';
-  $out .= '<td align="center" width="31%">'.$NAME.'</td>';
-  if($ret==0){
-    $out .= '<td align="center" width="69%">'.$subval[0].'</td>';
+  $out .= '<td align="center" width="16%">'.$NAME.'</td>';
+  if($ret1==0){
+    $out .= '<td align="center" width="42%">'.$subval1[0].'</td>';
   }else{
-    $out .= '<td align="center" width="69%">n/a</td>';
+    $out .= '<td align="center" width="42%">n/a</td>';
+  }
+  if($ret2==0){
+    $out .= '<td align="center" width="42%">'.$subval2[0].'</td>';
+  }else{
+    $out .= '<td align="center" width="42%">n/a</td>';
   }
 
   $out .= '</tr>';
@@ -98,12 +106,13 @@ function caget_flow_table($NAME, $PV1, $PV2, $PV3, $PV4)
 echo '<table border="1" width="600" cellspacing="0" cellpadding="0" align="left">';
 echo '<caption><br>Gas Conditions</caption>';
 echo '<tr>';
-echo '<td align="center" width="31%">Name</td>';
-echo '<td align="center" width="69%">Differential Pressure (Pa)</td>';
+echo '<td align="center" width="16%">Name</td>';
+echo '<td align="center" width="42%">Differential Pressure (Pa)</td>';
+echo '<td align="center" width="42%">Air Pressure (Pa)</td>';
 echo '</tr>';
-print(caget_gas_table("SDC2", "GAS:SDC2:DIFP"));
-print(caget_gas_table("SDC3", "GAS:SDC3:DIFP"));
-print(caget_gas_table("TPC", "GAS:TPC:DIFP"));
+print(caget_gas_table("SDC2", "GAS:SDC2:DIFP", ""));
+print(caget_gas_table("SDC3", "GAS:SDC3:DIFP", ""));
+print(caget_gas_table("TPC", "GAS:TPC:DIFP", "GAS:TPC:AIRP"));
 echo '</table>';
 
 echo '<br>';
