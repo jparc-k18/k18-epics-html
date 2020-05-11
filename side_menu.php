@@ -29,7 +29,7 @@ print<<<EOF
    <li><a href="epics_channel_list.php">EPICS channel list</a></li>
    <li><a href="acc_status.php">Acc. Status</a></li>
    <li><a href="magnet.php">Magnets</a></li>
-   <li><a href="separator.php">Separators</a></li>
+   <li><a href="separator.php">Separators</a> (<a href="separator.php?sound=on">w/alarm</a>)</li>
    <li><a href="slit.php">Beam Slits</a></li>
    <li><a href="temp.php">Air Conditions</a></li>
    <li><a href="gas.php">Gas Conditions</a></li>
