@@ -24,6 +24,22 @@
 <!-- Content -->
 <div id="content">
    <script type="text/javascript">
+   function getEssStatus(){
+   var status;
+   $.ajax({
+     url: 'php/get_ess_status.php'
+	 })
+   .then(
+	 function(html){
+	   status = Number(html);
+	   if(status>0){
+	       playSound();
+	   }
+	   console.log(status);
+	 },
+	 function(){
+	 });
+   }
    function showTable(){
    var opt = location.search;
    $.ajax({
@@ -34,25 +50,7 @@
 	   document.getElementById("content").innerHTML = html;
 	   showClock();
 	   if(opt=="?sound=on"){
-	     var flag = <?php
-	       $flag = 0;
-	     function ess_status($NAME, $PV)
-             {
-	       global $flag;
-	       exec("caget -w 1 -t $NAME:$PV:IMON", $val, $ret);
-	       if($ret!=0 || $val[0]>50 || $val[0]<-10){
-		 $flag += 1;
-	       }
-	     }
-	     ess_status("ESS1", "POS");
-	     ess_status("ESS1", "NEG");
-	     ess_status("ESS2", "POS");
-	     ess_status("ESS2", "NEG");
-	     echo json_encode($flag);
-	     ?>;
-	     if(flag>0){
-	       playSound();
-	     }
+	     getEssStatus();
 	   }
 	 },
 	 function(){
