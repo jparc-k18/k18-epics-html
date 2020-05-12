@@ -25,17 +25,14 @@
 <div id="content">
    <script type="text/javascript">
    function getEssStatus(){
-   var status;
    $.ajax({
      url: 'php/get_ess_status.php'
 	 })
    .then(
 	 function(html){
-	   status = Number(html);
-	   if(status>0){
+	   if(Number(html)>0){
 	       playSound();
 	   }
-	   console.log(status);
 	 },
 	 function(){
 	 });
