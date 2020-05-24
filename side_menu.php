@@ -62,7 +62,7 @@ print<<<EOF
    </li>
    <li> caenhv4
      <ul>
-       <li><a href="caenhv4-2.php">Slot#2 (SDC23)</a></li>
+       <li><a href="caenhv4-4.php">Slot#2 (SDC23)</a></li>
      </ul>
    </li>
    </ul>
