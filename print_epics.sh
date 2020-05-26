@@ -40,7 +40,7 @@ target=(
     make_caenhv2-13_table.php
     make_caenhv3-9_table.php
     make_caenhv3-12_table.php
-    make_caenhv4-2_table.php
+    make_caenhv4-4_table.php
     make_caenhv3-0_table.php
     make_caenhv3-2_table.php
     make_caenhv3-4_table.php

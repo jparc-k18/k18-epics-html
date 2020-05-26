@@ -23,7 +23,7 @@ function caget_mppc($PV)
   }
 }
 
-function caget_mppc_table($NAME, $IP, $DEVICE)
+function caget_mppc_table($NAME, $IP, $DEVICE, $N)
 {
   $out .= '<table border="1" width="700" cellspacing="0" cellpadding="0" align="top">';
   $out .= '<caption>MPPC Bias Control<br>'.$NAME.' ( '.$IP.' ) Pw=';
@@ -43,7 +43,7 @@ function caget_mppc_table($NAME, $IP, $DEVICE)
   $out .= '<td align="center" width="15%">IMon(uA)</td>';
   $out .= '<td align="center" width="15%">Temp.(°C)</td>';
   $out .= '</tr>';
-  for($i = 0; $i<=7; $i++){
+  for($i = 0; $i<$N; $i++){
     $out .= '<tr>';
     $out .= '<td align="center" width="10%">'.$i.'</td>';
     $out .= '<td align="center" width="20%">'.$DEVICE[$i].'</td>';
@@ -71,11 +71,13 @@ function caget_mppc_table($NAME, $IP, $DEVICE)
 }
 
 // MPPC Bias Control ------------------------------------------------------------------
+print(caget_mppc_table("BFT", "192.168.30.81",
+		       array("BFT-X1", "BFT-X2"), 2));
 print(caget_mppc_table("SFT", "192.168.30.80",
 		       array("SFT-X", "SFT-UV", "PiID", "SCH 01-16",
-			     "SCH 17-64", "FHT1-UD", "FHT2-U", "FHT2-D")));
+			     "SCH 17-64", "FHT1-UD", "FHT2-U", "FHT2-D"), 8));
 print(caget_mppc_table("CFT", "192.168.30.82",
 		       array("CFT-PHI1", "CFT-U1", "CFT-PHI2", "CFT-V2",
-			     "CFT-PHI3", "CFT-U3", "CFT-PHI4", "CFT-V4")));
+			     "CFT-PHI3", "CFT-U3", "CFT-PHI4", "CFT-V4"), 8));
 
 ?>
