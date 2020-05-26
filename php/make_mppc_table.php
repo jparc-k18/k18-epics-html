@@ -72,7 +72,7 @@ function caget_mppc_table($NAME, $IP, $DEVICE, $N)
 
 // MPPC Bias Control ------------------------------------------------------------------
 print(caget_mppc_table("BFT", "192.168.30.81",
-		       array("BFT-X1", "BFT-X2"), 2));
+		       array("BFT-U", "BFT-D"), 2));
 print(caget_mppc_table("SFT", "192.168.30.80",
 		       array("SFT-X", "SFT-UV", "PiID", "SCH 01-16",
 			     "SCH 17-64", "FHT1-UD", "FHT2-U", "FHT2-D"), 8));
