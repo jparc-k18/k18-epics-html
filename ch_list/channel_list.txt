@@ -1,1 +1,1 @@
-channel_list_e40_20191216.txt
+channel_list_e40_20200528.txt
