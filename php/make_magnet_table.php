@@ -1,5 +1,5 @@
 <?php
-//SKSD4 Fields ---------------------------------------------------------------------------
+// SKSD4 Fields _______________________________________________________________
 function caget_field_table($PV)
 {
   exec("caget -w 1 -f 6 -t $PV:Field", $val1, $ret1);
@@ -29,7 +29,7 @@ echo '</table>';
 
 echo '<br>';
 
-//K18 and ALine Magnet ----------------------------------------------------------------------
+// K18 and ALine Magnet _______________________________________________________
 function caget_aline_magnet_table($PV, $NAME="none")
 {
   exec("caget -w 10 -f 1 -t ALine:$PV:CSET", $val1, $ret1);
@@ -65,6 +65,7 @@ function caget_aline_magnet_table($PV, $NAME="none")
   return $out;
 }
 
+//_____________________________________________________________________________
 function caget_k18_magnet_table($PV)
 {
   exec("caget -w 10 -f 1 -t K18:$PV:CSET", $val1, $ret1);
@@ -99,8 +100,44 @@ function caget_k18_magnet_table($PV)
   return $out;
 }
 
+// BLine Magnet _______________________________________________________________
+function caget_bline_magnet_table($PV, $NAME="none")
+{
+  exec("caget -w 10 -f 1 -t BLine:$PV:CSET", $val1, $ret1);
+  exec("caget -w 10 -f 1 -t BLine:$PV:CMON", $val2, $ret2);
+  exec("caget -w 10 -f 1 -t BLine:$PV:POL",  $val3, $ret3);
+
+  $out  = '<tr>';
+  if($NAME=="none"){ $NAME=$PV; }
+  $out .= '<td align="center" width="31%">'.$NAME.'</td>';
+  if($ret1==0){
+    $out .= '<td align="center" width="23%">'.$val1[0].'</td>';
+  }else{
+    $out .= '<td align="center" width="23%">n/a</td>';
+  }
+  if($ret2==0){
+    $out .= '<td align="center" width="23%">'.$val2[0].'</td>';
+  }else{
+    $out .= '<td align="center" width="23%">n/a</td>';
+  }
+  if($ret3==0){
+    $val = (int)$val3[0];
+    if($val==1){
+      $out .= '<td align="center" width="23%">POS</td>';
+    }else if($val==-1){
+      $out .= '<td align="center" width="23%">NEG</td>';
+    }else{
+      $out .= '<td align="center" width="23%">'.$val3[0].'</td>';
+    }
+  }else{
+    $out .= '<td align="center" width="23%">n/a</td>';
+  }
+  $out .= '</tr>';
+  return $out;
+}
+
 echo '<table border="1" width="600" cellspacing="0" cellpadding="0" align="left">';
-echo '<caption><br>ALine and K18 Magnets </caption>';
+echo '<caption><br>ALine, BLine, and K1.8 Magnets </caption>';
 echo '<tr>';
 echo '<td align="center" width="31%">Device</td>';
 echo '<td align="center" width="23%">CSET(A)</td>';
@@ -108,6 +145,7 @@ echo '<td align="center" width="23%">CMON(A)</td>';
 echo '<td align="center" width="23%">POL</td>';
 echo '</tr>';
 
+print(caget_bline_magnet_table("SM1","BLine-SM1"));
 print(caget_aline_magnet_table("K18D1","K1.8D1"));
 print(caget_aline_magnet_table("K11D1","K1.1D1"));
 print(caget_aline_magnet_table("H18"));
