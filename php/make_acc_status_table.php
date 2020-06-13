@@ -59,9 +59,31 @@ function caget_table4($PV, $NAME)
   return $out;
 }
 
+function caget_table5($PV, $NAME)
+{
+  exec("caget -w 10 -t $PV", $val, $ret);
+
+  $out  = '<tr>';
+  $out .= '<td align="center" width="50%">'.$NAME.'</td>';
+  if($ret==0 && $val[0]==0){
+    $out .= '<td align="center" width="50%">A-Defocus+Boff</td>';
+  }else if($ret==0 && $val[0]==1){
+    $out .= '<td align="center" width="50%">A-Defocus+Bon</td>';
+  }else if($ret==0 && $val[0]==10){
+    $out .= '<td align="center" width="50%">A-Focus+Boff</td>';
+  }else if($ret==0 && $val[0]==11){
+    $out .= '<td align="center" width="50%">A-Focus+Bon</td>';
+  }else{
+    $out .= '<td align="center" width="50%">n/a</td>';
+  }
+  $out .= '</tr>';
+  return $out;
+}
+
 echo '<table border="1" width="600" cellspacing="0" cellpadding="0" align="left">';
 echo '<caption>Accelerator Status</caption>';
 
+print(caget_table5("ACC:HD:MODE", "HD mode"));
 print(caget_table3("ACC:RUN_NUMBER", "Run number"));
 print(caget_table("ACC:MR:POWER", "MR Power (kW)"));
 print(caget_table2("ACC:MR:INTENSITY", "MR Intensity (PPP)"));
@@ -70,6 +92,7 @@ print(caget_table("ACC:SX:SPILL_LENGTH", "SX spill length (sec)"));
 print(caget_table("ACC:SX:EXTRACTION_EFFICIENCY", "SX extraction eff. (%)"));
 print(caget_table("ACC:HD:POWER", "HD Power (kW)"));
 print(caget_table2("ACC:HD:INTENSITY", "HD Intensity (PPP)"));
+print(caget_table2("ACC:HD:BINTENSITY", "HD BIntensity (PPP)"));
 
 echo '</table>';
 
