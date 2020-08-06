@@ -34,6 +34,7 @@ print<<<EOF
    <li><a href="temp.php">Air Conditions</a></li>
    <li><a href="gas.php">Gas Conditions</a></li>
    <li><a href="mppc.php">MPPC Bias Control</a></li>
+   <li><a href="shs.php">Hyperon Spectrometer</a></li>
    </ul>
    <br>
    <ul class="sidemenu">
@@ -66,11 +67,9 @@ print<<<EOF
      </ul>
    </li>
    </ul>
-   <br/><br/>
-   &ensp;&ensp;&ensp;<a href="print_epics.php" target="_blank">print epics sheet</a>
-  <br/><br/>
-   &ensp;&ensp;&ensp;<a href="http://k18server.intra.j-parc.jp/e40">back</a>
 EOF;
-   /* <br/><br/> */
-  // &ensp;&ensp;&ensp;<a href="javascript::void(0)" onclick="window.history.back()">back</a>
+/* echo '<br/><br/>'; */
+/* echo '&ensp;&ensp;&ensp;<a href="print_epics.php" target="_blank">print epics sheet</a>'; */
+/* echo '<br/><br/>'; */
+echo '&ensp;&ensp;&ensp;<a href="http://k18server.intra.j-parc.jp/e40">back</a>';
 ?>
