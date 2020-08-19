@@ -4,7 +4,7 @@ function caget_logger_table($NAME, $PV)
 {
   $out = '<td align="center" width="25%">'.$NAME.'</td>';
 
-  exec("caget -w 1 -f 2 -t $PV", $val1, $ret1);
+  exec("caget -w 1 -t $PV", $val1, $ret1);
   if(strpos($PV,"CC10") !== false){
     $p1 = sprintf('%.2e', pow(10, 2*($val1[0] - 6.5)));
   }else{
@@ -44,7 +44,18 @@ function caget_cooling_table($NAME, $LABEL)
 }
 
 echo '<table border="1" width="600" cellspacing="0" cellpadding="0" align="left">';
-echo '<caption>SHS Magnet Logger Info.</caption>';
+echo '<caption>SHS Magnet Field Info.</caption>';
+echo '<tr>';
+echo '<td align="center" colspan="2">Field (T)</td>';
+echo '</tr>';
+echo '<tr>';
+print(caget_logger_table("SHS Field", "SHS:FLD:HALL"));
+echo '</tr>';
+echo '</table>';
+echo '<br>';
+
+echo '<table border="1" width="600" cellspacing="0" cellpadding="0" align="left">';
+echo '<caption><br>SHS Magnet Logger Info.</caption>';
 echo '<tr>';
 echo '<td align="center" colspan="2">CC10 (Pa)</td>';
 echo '<td align="center" colspan="2">Temp. (°C)</td>';
