@@ -188,7 +188,7 @@ echo '<td align="center" width="22%">Dew (°CTd)</td>';
 echo '<td align="center" width="20%">Hum. (%)</td>';
 echo '<td align="center" width="20%">Oxy. (ppm)</td>';
 echo '</tr>';
-print(caget_output_table("TPC", "GAS:TPC:VVOL",
+print(caget_output_table("TPC", "GAS:TPC:VVAL",
 			 "GAS:TPC:DEW", "GAS:TPC:OXY"));
 echo '</table>';
 
