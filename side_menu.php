@@ -71,5 +71,5 @@ EOF;
 /* echo '<br/><br/>'; */
 /* echo '&ensp;&ensp;&ensp;<a href="print_epics.php" target="_blank">print epics sheet</a>'; */
 /* echo '<br/><br/>'; */
-echo '&ensp;&ensp;&ensp;<a href="http://k18server.intra.j-parc.jp/e40">back</a>';
+echo '&ensp;&ensp;&ensp;<a href="http://k18server.intra.j-parc.jp/e03">back</a>';
 ?>

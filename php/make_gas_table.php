@@ -1,4 +1,4 @@
-<?php
+<?php // -*- php -*-
 
 //_____________________________________________________________________________
 function caget_gas_table($NAME, $PV1, $PV2)
@@ -102,9 +102,56 @@ function caget_flow_table($NAME, $PV1, $PV2, $PV3, $PV4)
   return $out;
 }
 
+//_____________________________________________________________________________
+function caget_output_table($NAME, $PV1, $PV2, $PV3)
+{
+  $ret1=1;
+  $ret2=1;
+  $ret3=1;
+  if($PV1 !="") exec("caget -w 1 -t $PV1", $val1, $ret1);
+  if($PV2 !="") exec("caget -w 1 -t $PV2", $val2, $ret2);
+  if($PV3 !="") exec("caget -w 1 -t $PV3", $val3, $ret3);
+
+  $subval1 = split(" ",$val1[0]);
+  $subval2 = split(" ",$val2[0]);
+  $subval3 = split(" ",$val3[0]);
+
+  $out  = '<tr>';
+  $out .= '<td align="center" width="16%">'.$NAME.'</td>';
+  if($ret1==0 and $subval1[0]>=0){
+    $out .= '<td align="center" width="22%">'.$subval1[0].'</td>';
+  }else{
+    $out .= '<td align="center" width="22%">n/a</td>';
+  }
+  if($ret2==0 and $subval2[0]>=-100){
+    $out .= '<td align="center" width="22%">'.$subval2[0].'</td>';
+    $ret = 1;
+    exec("caget -w 1 -t AIR:TPC:TEMP", $val, $ret);
+    $temp = $val[0];
+    if($ret==0 and $temp>=-100){
+      $dp = $subval2[0];
+      $hum = 100*exp(17.502*$dp/(240.9+$dp))/exp(17.502*$temp/(240.9+$temp));
+      $hum = sprintf('%0.1f', $hum);
+    }else{
+      $hum = "n/a";
+    }
+    $out .= '<td align="center" width="20%">'.$hum.'</td>';
+  }else{
+    $out .= '<td align="center" width="22%">n/a</td>';
+    $out .= '<td align="center" width="20%">n/a</td>';
+  }
+  if($ret3==0 and $subval3[0]>=0){
+    $out .= '<td align="center" width="20%">'.$subval3[0].'</td>';
+  }else{
+    $out .= '<td align="center" width="20%">n/a</td>';
+  }
+  $out .= '</tr>';
+  return $out;
+}
+
 // GAS Pressure _______________________________________________________________
 echo '<table border="1" width="600" cellspacing="0" cellpadding="0" align="left">';
-echo '<caption><br>Gas Conditions</caption>';
+echo '<caption><br>Gas Pressures</caption>';
 echo '<tr>';
 echo '<td align="center" width="16%">Name</td>';
 echo '<td align="center" width="42%">Differential Pressure (Pa)</td>';
@@ -129,6 +176,20 @@ echo '<td align="center" width="20%">FTot (L)</td>';
 echo '</tr>';
 print(caget_flow_table("TPC", "GAS:TPC:FSET", "GAS:TPC:FMON",
 		       "GAS:TPC:VCUR", "GAS:TPC:FTOT"));
+echo '</table><br>';
+
+// Output gas  ________________________________________________________________
+echo '<table border="1" width="600" cellspacing="0" cellpadding="0" align="left">';
+echo '<caption><br>Outputs</caption>';
+echo '<tr>';
+echo '<td align="center" width="16%">Name</td>';
+echo '<td align="center" width="22%">Valve (V)</td>';
+echo '<td align="center" width="22%">Dew (°CTd)</td>';
+echo '<td align="center" width="20%">Hum. (%)</td>';
+echo '<td align="center" width="20%">Oxy. (ppm)</td>';
+echo '</tr>';
+print(caget_output_table("TPC", "GAS:TPC:VVOL",
+			 "GAS:TPC:DEW", "GAS:TPC:OXY"));
 echo '</table>';
 
 ?>
