@@ -1,4 +1,6 @@
 <?php
+require "putenv.php";
+
 function caget_ess_table($NAME, $PV)
 {
   exec("caget -w 1 -t $NAME:$PV:VSET", $val1, $ret1);
@@ -84,4 +86,3 @@ print(caget_ccg_table("ESS2"));
 echo '</table>';
 
 ?>
-

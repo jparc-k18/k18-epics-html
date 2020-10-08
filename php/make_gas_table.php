@@ -1,4 +1,5 @@
-<?php // -*- php -*-
+<?php
+require "putenv.php";
 
 //_____________________________________________________________________________
 function caget_gas_table($NAME, $PV1, $PV2)
@@ -9,8 +10,8 @@ function caget_gas_table($NAME, $PV1, $PV2)
   if($PV1 !="") exec("caget -w 1 -f 1 -t $PV1", $val1, $ret1);
   if($PV2 !="") exec("caget -w 1 -f 1 -t $PV2", $val2, $ret2);
 
-  $subval1 = split(" ",$val1[0]);
-  $subval2 = split(" ",$val2[0]);
+  $subval1 = explode(" ",$val1[0]);
+  $subval2 = explode(" ",$val2[0]);
 
   $out  = '<tr>';
   $out .= '<td align="center" width="16%">'.$NAME.'</td>';
@@ -35,7 +36,7 @@ function caget_flow_status($PV)
   $out = '<caption><br>Mass Flow Controller  Status=';
   $ret=1;
   if($PV !="") exec("caget -w 1 -t $PV", $val, $ret);
-  $subval = split(" ",$val[0]);
+  $subval = explode(" ",$val[0]);
   if($ret==0 and $subval[0]>=0){
     $status = ((int)$subval[0]>>2)&1;
     if($status==0){
@@ -71,10 +72,10 @@ function caget_flow_table($NAME, $PV1, $PV2, $PV3, $PV4)
   if($PV3 !="") exec("caget -w 1 -f 1 -t $PV3", $val3, $ret3);
   if($PV4 !="") exec("caget -w 1 -f 2 -t $PV4", $val4, $ret4);
 
-  $subval1 = split(" ",$val1[0]);
-  $subval2 = split(" ",$val2[0]);
-  $subval3 = split(" ",$val3[0]);
-  $subval4 = split(" ",$val4[0]);
+  $subval1 = explode(" ",$val1[0]);
+  $subval2 = explode(" ",$val2[0]);
+  $subval3 = explode(" ",$val3[0]);
+  $subval4 = explode(" ",$val4[0]);
 
   $out  = '<tr>';
   $out .= '<td align="center" width="16%">'.$NAME.'</td>';
@@ -112,9 +113,9 @@ function caget_output_table($NAME, $PV1, $PV2, $PV3)
   if($PV2 !="") exec("caget -w 1 -t $PV2", $val2, $ret2);
   if($PV3 !="") exec("caget -w 1 -t $PV3", $val3, $ret3);
 
-  $subval1 = split(" ",$val1[0]);
-  $subval2 = split(" ",$val2[0]);
-  $subval3 = split(" ",$val3[0]);
+  $subval1 = explode(" ",$val1[0]);
+  $subval2 = explode(" ",$val2[0]);
+  $subval3 = explode(" ",$val3[0]);
 
   $out  = '<tr>';
   $out .= '<td align="center" width="16%">'.$NAME.'</td>';
@@ -140,8 +141,8 @@ function caget_output_table($NAME, $PV1, $PV2, $PV3)
     $out .= '<td align="center" width="22%">n/a</td>';
     $out .= '<td align="center" width="20%">n/a</td>';
   }
-  if($ret3==0 and $subval3[0]>=0){
-    $out .= '<td align="center" width="20%">'.$subval3[0].'</td>';
+  if($ret3==0 and $subval3[1]>=0){
+    $out .= '<td align="center" width="20%">'.$subval3[1].'</td>';
   }else{
     $out .= '<td align="center" width="20%">n/a</td>';
   }
@@ -186,10 +187,11 @@ echo '<td align="center" width="16%">Name</td>';
 echo '<td align="center" width="22%">Valve (V)</td>';
 echo '<td align="center" width="22%">Dew (°CTd)</td>';
 echo '<td align="center" width="20%">Hum. (%)</td>';
-echo '<td align="center" width="20%">Oxy. (ppm)</td>';
+/* echo '<td align="center" width="20%">Oxy. (ppm)</td>'; */
+echo '<td align="center" width="20%">Spark (Hz)</td>';
 echo '</tr>';
-print(caget_output_table("TPC", "GAS:TPC:VVAL",
-			 "GAS:TPC:DEW", "GAS:TPC:OXY"));
+print(caget_output_table("TPC", "GAS:TPC:VALV",
+			 "GAS:TPC:DEW", "TPC:SPARK"));
 echo '</table>';
 
 ?>

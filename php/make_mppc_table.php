@@ -1,4 +1,6 @@
 <?php
+require "putenv.php";
+
 function get_state($PV)
 {
   exec("caget -w 1 -t $PV", $val, $ret);

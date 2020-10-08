@@ -1,4 +1,6 @@
-<?php
+<?php // -*- php -*-
+require "putenv.php";
+
 function caget_air_table_tr700w($NAME, $PV1, $PV2)
 {
   $ret1=1;
@@ -7,8 +9,8 @@ function caget_air_table_tr700w($NAME, $PV1, $PV2)
   if($PV1 !="") exec("caget -w 1 -f 1 -t $PV1", $val1, $ret1);
   if($PV2 !="") exec("caget -w 1 -f 1 -t $PV2", $val2, $ret2);
 
-  $subval1 = split(" ",$val1[0]);
-  $subval2 = split(" ",$val2[0]);
+  $subval1 = explode(" ",$val1[0]);
+  $subval2 = explode(" ",$val2[0]);
 
   $out  = '<tr>';
   $out .= '<td align="center" width="40%">'.$NAME.'</td>';
@@ -42,8 +44,8 @@ function caget_air_table_tr72nw($NAME, $PV1, $PV2)
   if($PV1 !="") exec("caget -w 1 -f 1 -t $PV1", $val1, $ret1);
   if($PV2 !="") exec("caget -w 1 -f 1 -t $PV2", $val2, $ret2);
 
-  $subval1 = split(" ",$val1[0]);
-  $subval2 = split(" ",$val2[0]);
+  $subval1 = explode(" ",$val1[0]);
+  $subval2 = explode(" ",$val2[0]);
 
   $out  = '<tr>';
   $out .= '<td align="center" width="40%">'.$NAME.'</td>';
@@ -75,7 +77,7 @@ function caget_air_table_gl840($NAME, $PV)
 
   if($PV !="") exec("caget -w 1 -f 1 -t $PV", $val, $ret);
 
-  $subval = split(" ",$val[0]);
+  $subval = explode(" ",$val[0]);
 
   $out  = '<tr>';
   $out .= '<td align="center" width="40%">'.$NAME.'</td>';

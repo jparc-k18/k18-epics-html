@@ -1,4 +1,6 @@
 <?php
+require "putenv.php";
+
 $flag = 0;
 function ess_status($NAME, $PV)
 {

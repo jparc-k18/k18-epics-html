@@ -1,4 +1,6 @@
 <?php
+require "putenv.php";
+
 function caget_table($PV, $NAME)
 {
   exec("caget -w 1 -f 2 -t $PV", $val, $ret);

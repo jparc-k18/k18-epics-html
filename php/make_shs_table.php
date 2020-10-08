@@ -1,4 +1,6 @@
-<?php
+<?php // -*- php -*-
+require "putenv.php";
+
 // SHS Magnet Fields __________________________________________________________
 function caget_logger_table($NAME, $PV)
 {

@@ -1,4 +1,6 @@
 <?php
+require "putenv.php";
+
 function caget_board_status($CRATE, $SLOT)
 {
   exec("caget -w 1 -f 1 -t CAENHV:CRATE$CRATE:SLOT$SLOT:BdStatus", $val, $ret);

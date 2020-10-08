@@ -1,4 +1,6 @@
 <?php
+require "putenv.php";
+
 function caget_ifhv_table()
 {
   exec("caget -w 1 -f 1 -t SLIT:IFH:LEFT", $val1, $ret1);

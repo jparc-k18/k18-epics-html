@@ -1,4 +1,6 @@
 <?php
+require "putenv.php";
+
 // SKSD4 Fields _______________________________________________________________
 function caget_field_table($PV)
 {

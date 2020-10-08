@@ -1,4 +1,6 @@
 <?php
+require "putenv.php";
+
 function caget_zrrx45_table($PV, $CH, $NAME)
 {
   $ret1=1;
