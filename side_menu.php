@@ -40,35 +40,35 @@ print<<<EOF
    <ul class="sidemenu">
    <li> caenhv1
      <ul>
-       <li><a href="caenhv1-0.php">Slot#0 (BH1)</a></li>
+       <li><a href="caenhv.php?board=Mod. A1535&desc=Neg. 3.5KV 3mA&host=192.168.30.10&type=SY2527&crate=1&slot=0&maxch=24">Slot#0 (BH1)</a></li>
      </ul>
    </li>
    <li> caenhv2
      <ul>
-       <li><a href="caenhv2-0.php">Slot#0 (SDC1)</a></li>
-       <li><a href="caenhv2-2.php">Slot#2 (SAC)</a></li>
-       <li><a href="caenhv2-6.php">Slot#6 (BC34)</a></li>
-       <li><a href="caenhv2-13.php">Slot#13 (BH2)</a></li>
+       <li><a href="caenhv.php?board=Mod. A1832&desc=Neg. 6KV 200uA&host=192.168.30.11&type=SY2527&crate=2&slot=0&maxch=12">Slot#0 (SDC1)</a></li>
+       <li><a href="caenhv.php?board=Mod. A1535&desc=Pos. 3.5KV 3mA&host=192.168.30.11&type=SY2527&crate=2&slot=2&maxch=24">Slot#2 (SAC)</a></li>
+       <li><a href="caenhv.php?board=Mod. A1832&desc=Neg. 6KV 200uA&host=192.168.30.11&type=SY2527&crate=2&slot=6&maxch=12">Slot#6 (BC34)</a></li>
+       <li><a href="caenhv.php?board=Mod. A1535&desc=Neg. 3.5KV 3mA&host=192.168.30.11&type=SY2527&crate=2&slot=13&maxch=24">Slot#13 (BH2)</a></li>
      </ul>
    </li>
    <li> caenhv3
      <ul>
-       <li><a href="caenhv3-0.php">Slot#0 (LC)</a></li>
-       <li><a href="caenhv3-2.php">Slot#2 (LC)</a></li>
-       <li><a href="caenhv3-4.php">Slot#4 (LC)</a></li>
-       <li><a href="caenhv3-6.php">Slot#6 (LC)</a></li>
-       <li><a href="caenhv3-9.php">Slot#9 (TOF)</a></li>
-       <li><a href="caenhv3-12.php">Slot#12 (TOF)</a></li>
+       <li><a href="caenhv.php?board=Mod. A1733&desc=Neg. 4KV 2mA&host=192.168.30.12&type=SY1527&crate=3&slot=0&maxch=12">Slot#0 (LC)</a></li>
+       <li><a href="caenhv.php?board=Mod. A1733&desc=Neg. 4KV 2mA&host=192.168.30.12&type=SY1527&crate=3&slot=2&maxch=12">Slot#2 (LC)</a></li>
+       <li><a href="caenhv.php?board=Mod. A1733&desc=Neg. 4KV 2mA&host=192.168.30.12&type=SY1527&crate=3&slot=4&maxch=12">Slot#4 (LC)</a></li>
+       <li><a href="caenhv.php?board=Mod. A1535&desc=Neg. 3.5KV 3mA&host=192.168.30.12&type=SY1527&crate=3&slot=6&maxch=24">Slot#6 (LC)</a></li>
+       <li><a href="caenhv.php?board=Mod. A1535&desc=Neg. 3.5KV 3mA&host=192.168.30.12&type=SY1527&crate=3&slot=9&maxch=24">Slot#9 (TOF)</a></li>
+       <li><a href="caenhv.php?board=Mod. A1535&desc=Neg. 3.5KV 3mA&host=192.168.30.12&type=SY1527&crate=3&slot=12&maxch=24">Slot#12 (TOF)</a></li>
      </ul>
    </li>
    <li> caenhv4
      <ul>
-       <li><a href="caenhv4-4.php">Slot#4 (SDC23)</a></li>
+       <li><a href="caenhv.php?board=Mod. A1821&desc=Neg. 3KV 200uA&host=192.168.30.92&type=SY2527&crate=4&slot=4&maxch=12">Slot#4 (SDC23)</a></li>
      </ul>
    </li>
    <li> caenhv5
      <ul>
-       <li><a href="caenhv5-0.php">Slot#0 (HypTPC)</a></li>
+       <li><a href="caenhv.php?board=Mod. A1526&desc=Neg. 15KV 1mA&host=192.168.30.15&type=SY5527&crate=5&slot=0&maxch=6">Slot#0 (HypTPC)</a></li>
      </ul>
    </li>
    </ul>

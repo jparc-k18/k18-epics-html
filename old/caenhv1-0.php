@@ -1,6 +1,6 @@
 <html>
 <head>
-<title>K1.8 status caenhv2-2</title>
+<title>K1.8 status caenhv1-0</title>
 <link rel="stylesheet" type="text/css" href="body.css">
    <script src="http://ajax.googleapis.com/ajax/libs/jquery/3.3.1/jquery.min.js"></script>
    </head>
@@ -18,7 +18,7 @@
    <script type="text/javascript">
    function showTable(){
    $.ajax({
-     url: 'php/make_caenhv2-2_table.php'
+     url: 'php/make_caenhv_table.php?board=Mod. A1535&desc=Neg. 3.5KV 3mA&host=192.168.30.10&type=SY2527&crate=1&slot=0&maxch=24'
 	 })
    .then(
 	 function(html){

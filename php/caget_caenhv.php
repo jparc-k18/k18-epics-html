@@ -1,12 +1,16 @@
-<?php
+<?php // -*- php -*-
 require "putenv.php";
 
 function caget_board_status($CRATE, $SLOT)
 {
   exec("caget -w 1 -f 1 -t CAENHV:CRATE$CRATE:SLOT$SLOT:BdStatus", $val, $ret);
   $status = (int)$val[0];
-  if($status==0){
+  if($ret!=0){
+    $out = '<font color="red">IocMissing</font>';
+  }else if($status==0){
     $out = '<font color="green">OK</font>';
+  }else if($status==-9999){
+    $out = '<font color="red">ConnectionFail</font>';
   }else if($status>>0 & 1){
     $out = '<font color="red">PowerFail</font>';
   }else if($status>>1 & 1){
@@ -19,18 +23,21 @@ function caget_board_status($CRATE, $SLOT)
     $out = '<font color="red">UnderTemp</font>';
   }else if($status>>5 & 1){
     $out = '<font color="red">OverTemp</font>';
+  }else{
+    $out = '<font color="red">Unknown</font>';
   }
   return $out;
 }
 
 function caget_caenhv_table($PV, $CH, $NAME)
 {
-  exec("caget -w 1 -f 1 -t $PV:V0Set",  $val1, $ret1);
-  exec("caget -w 1 -f 1 -t $PV:I0Set",  $val2, $ret2);
-  exec("caget -w 1 -f 1 -t $PV:VMon",   $val3, $ret3);
-  exec("caget -w 1 -f 1 -t $PV:IMon",   $val4, $ret4);
-  /* exec("caget -w 1 -f 1 -t $PV:Pw",     $val5, $ret5); */
-  exec("caget -w 1 -f 1 -t $PV:Status", $val5, $ret5);
+  $caget = "caget -w 1 -f 1 -t";
+  exec($caget." $PV:V0Set",  $val1, $ret1);
+  exec($caget." $PV:I0Set",  $val2, $ret2);
+  exec($caget." $PV:VMon",   $val3, $ret3);
+  exec($caget." $PV:IMon",   $val4, $ret4);
+  /* exec($caget." $PV:Pw",     $val5, $ret5); */
+  exec($caget." $PV:Status", $val5, $ret5);
 
   $out  = '<tr>';
   $out .= '<td align="center" width="10%">'.$CH.'</td>';
@@ -55,7 +62,7 @@ function caget_caenhv_table($PV, $CH, $NAME)
   }else{
     $out .= '<td align="center" width="15%">n/a</td>';
   }
-  if($ret5==0){
+  if($ret5==0 && $val5[0]!=-9999){
     $val = (int)$val5[0];
     $on   = $val>>0 & 1;
     $ramping_up    = $val>> 1 & 1;
