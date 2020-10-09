@@ -35,7 +35,7 @@ function caget_caenhv_table($PV, $CH, $NAME)
   $out  = '<tr>';
   $out .= '<td align="center" width="10%">'.$CH.'</td>';
   $out .= '<td align="center" width="20%">'.$NAME.'</td>';
-  if($ret1==0 && $val1[0]>=0 && $val1[0]<1e4){
+  if($ret1==0 && $val1[0]>=0 && $val1[0]<1e5){
     $out .= '<td align="center" width="15%">'.$val1[0].'</td>';
   }else{
     $out .= '<td align="center" width="15%">n/a</td>';

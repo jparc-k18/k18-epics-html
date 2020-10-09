@@ -66,6 +66,11 @@ print<<<EOF
        <li><a href="caenhv4-4.php">Slot#4 (SDC23)</a></li>
      </ul>
    </li>
+   <li> caenhv5
+     <ul>
+       <li><a href="caenhv5-0.php">Slot#0 (HypTPC)</a></li>
+     </ul>
+   </li>
    </ul>
 EOF;
 /* echo '<br/><br/>'; */
