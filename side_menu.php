@@ -1,4 +1,4 @@
-<?php
+<?php // -*- php -*-
 print<<<EOF
    <big><b>&ensp;&ensp;&ensp;K1.8 Status</b></big>
    <br>

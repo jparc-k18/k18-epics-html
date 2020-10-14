@@ -1,4 +1,4 @@
-<?php
+<?php // -*- php -*-
 require "putenv.php";
 
 //_____________________________________________________________________________
@@ -111,7 +111,7 @@ function caget_output_table($NAME, $PV1, $PV2, $PV3)
   $ret3=1;
   if($PV1 !="") exec("caget -w 1 -t $PV1", $val1, $ret1);
   if($PV2 !="") exec("caget -w 1 -t $PV2", $val2, $ret2);
-  if($PV3 !="") exec("caget -w 1 -t $PV3", $val3, $ret3);
+  if($PV3 !="") exec("caget -w 1 -t -f 1 $PV3", $val3, $ret3);
 
   $subval1 = explode(" ",$val1[0]);
   $subval2 = explode(" ",$val2[0]);
@@ -131,12 +131,17 @@ function caget_output_table($NAME, $PV1, $PV2, $PV3)
     $temp = $val[0];
     if($ret==0 and $temp>=-100){
       $dp = $subval2[0];
-      $hum = 100*exp(17.502*$dp/(240.9+$dp))/exp(17.502*$temp/(240.9+$temp));
-      $hum = sprintf('%0.1f', $hum);
+      // M = 3.425x10^13 exp{-6137/(T+273.15)}
+      $ppm = 3.425*(10**13)*exp(-6137/($dp+273.15));
+      $ppm = sprintf('%.2f', $ppm);
+      // $hum = 100*exp(17.502*$dp/(240.9+$dp))/exp(17.502*$temp/(240.9+$temp));
+      // $hum = sprintf('%0.2f', $hum);
     }else{
-      $hum = "n/a";
+      // $hum = "n/a";
+      $ppm = "n/a";
     }
-    $out .= '<td align="center" width="20%">'.$hum.'</td>';
+    // $out .= '<td align="center" width="20%">'.$hum.'</td>';
+    $out .= '<td align="center" width="20%">'.$ppm.'</td>';
   }else{
     $out .= '<td align="center" width="22%">n/a</td>';
     $out .= '<td align="center" width="20%">n/a</td>';
@@ -158,8 +163,8 @@ echo '<td align="center" width="16%">Name</td>';
 echo '<td align="center" width="42%">Differential Pressure (Pa)</td>';
 echo '<td align="center" width="42%">Air Pressure (Pa)</td>';
 echo '</tr>';
-print(caget_gas_table("SDC2", "GAS:SDC2:DIFP", ""));
 print(caget_gas_table("SDC3", "GAS:SDC3:DIFP", ""));
+print(caget_gas_table("SDC4", "GAS:SDC4:DIFP", ""));
 print(caget_gas_table("TPC", "GAS:TPC:DIFP", "GAS:TPC:AIRP"));
 echo '</table>';
 
@@ -181,12 +186,12 @@ echo '</table><br>';
 
 // Output gas  ________________________________________________________________
 echo '<table border="1" width="600" cellspacing="0" cellpadding="0" align="left">';
-echo '<caption><br>Outputs</caption>';
+echo '<caption><br>Gas Outputs</caption>';
 echo '<tr>';
 echo '<td align="center" width="16%">Name</td>';
 echo '<td align="center" width="22%">Valve (V)</td>';
-echo '<td align="center" width="22%">Dew (°CTd)</td>';
-echo '<td align="center" width="20%">Hum. (%)</td>';
+echo '<td align="center" width="22%">Dew Point (°C)</td>';
+echo '<td align="center" width="20%">Moisture (ppm)</td>';
 /* echo '<td align="center" width="20%">Oxy. (ppm)</td>'; */
 echo '<td align="center" width="20%">Spark (Hz)</td>';
 echo '</tr>';

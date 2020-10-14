@@ -1,0 +1,1 @@
+/home/sks/k18epics/channel-list/channel_list.txt

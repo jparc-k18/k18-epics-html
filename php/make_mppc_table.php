@@ -1,4 +1,4 @@
-<?php
+<?php // -*- php -*-
 require "putenv.php";
 
 function get_state($PV)
@@ -78,8 +78,8 @@ print(caget_mppc_table("BFT", "192.168.30.81",
 print(caget_mppc_table("SFT", "192.168.30.80",
 		       array("SFT-X", "SFT-UV", "PiID", "SCH 01-16",
 			     "SCH 17-64", "FHT1-UD", "FHT2-U", "FHT2-D"), 8));
-print(caget_mppc_table("CFT", "192.168.30.82",
-		       array("CFT-PHI1", "CFT-U1", "CFT-PHI2", "CFT-V2",
-			     "CFT-PHI3", "CFT-U3", "CFT-PHI4", "CFT-V4"), 8));
+/* print(caget_mppc_table("CFT", "192.168.30.82", */
+/* 		       array("CFT-PHI1", "CFT-U1", "CFT-PHI2", "CFT-V2", */
+/* 			     "CFT-PHI3", "CFT-U3", "CFT-PHI4", "CFT-V4"), 8)); */
 
 ?>
