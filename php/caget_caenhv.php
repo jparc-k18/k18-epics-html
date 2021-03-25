@@ -42,22 +42,22 @@ function caget_caenhv_table($PV, $CH, $NAME)
   $out  = '<tr>';
   $out .= '<td align="center" width="10%">'.$CH.'</td>';
   $out .= '<td align="center" width="20%">'.$NAME.'</td>';
-  if($ret1==0 && $val1[0]>=0 && $val1[0]<1e5){
+  if($ret1==0 && $val1[0]>=-1 && $val1[0]<1e5){
     $out .= '<td align="center" width="15%">'.$val1[0].'</td>';
   }else{
     $out .= '<td align="center" width="15%">n/a</td>';
   }
-  if($ret2==0 && $val2[0]>=0 && $val2[0]<1e4){
+  if($ret2==0 && $val2[0]>=-1 && $val2[0]<1e4){
     $out .= '<td align="center" width="15%">'.$val2[0].'</td>';
   }else{
     $out .= '<td align="center" width="15%">n/a</td>';
   }
-  if($ret3==0 && $val3[0]>=0 && $val3[0]<1e4){
+  if($ret3==0 && $val3[0]>=-1 && $val3[0]<1e5){
     $out .= '<td align="center" width="15%">'.$val3[0].'</td>';
   }else{
     $out .= '<td align="center" width="15%">n/a</td>';
   }
-  if($ret4==0 && $val4[0]>=0 && $val4[0]<1e4){
+  if($ret4==0 && $val4[0]>=-1 && $val4[0]<1e4){
     $out .= '<td align="center" width="15%">'.$val4[0].'</td>';
   }else{
     $out .= '<td align="center" width="15%">n/a</td>';

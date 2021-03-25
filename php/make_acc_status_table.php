@@ -1,4 +1,4 @@
-<?php
+<?php // -*- php -*-
 require "putenv.php";
 
 function caget_table($PV, $NAME)
@@ -67,16 +67,18 @@ function caget_table5($PV, $NAME)
 
   $out  = '<tr>';
   $out .= '<td align="center" width="50%">'.$NAME.'</td>';
-  if($ret==0 && $val[0]==0){
+  if($ret==0 && $val[0]==22){
     $out .= '<td align="center" width="50%">A-Defocus+Boff</td>';
-  }else if($ret==0 && $val[0]==1){
+  }else if($ret==0 && $val[0]==21){
     $out .= '<td align="center" width="50%">A-Defocus+Bon</td>';
-  }else if($ret==0 && $val[0]==10){
+  }else if($ret==0 && $val[0]==12){
     $out .= '<td align="center" width="50%">A-Focus+Boff</td>';
   }else if($ret==0 && $val[0]==11){
     $out .= '<td align="center" width="50%">A-Focus+Bon</td>';
+  }else if($ret==0 && $val[0]==100){
+    $out .= '<td align="center" width="50%">Other</td>';
   }else{
-    $out .= '<td align="center" width="50%">n/a</td>';
+    $out .= '<td align="center" width="50%">Unknown</td>';
   }
   $out .= '</tr>';
   return $out;
@@ -89,6 +91,7 @@ print(caget_table5("ACC:HD:MODE", "HD mode"));
 print(caget_table3("ACC:RUN_NUMBER", "Run number"));
 print(caget_table("ACC:MR:POWER", "MR Power (kW)"));
 print(caget_table2("ACC:MR:INTENSITY", "MR Intensity (PPP)"));
+print(caget_table3("ACC:MR:OPERATION_CYCLE", "MR Operation Cycle (ms)"));
 print(caget_table("ACC:SX:DUTY", "SX Duty (%)"));
 print(caget_table("ACC:SX:SPILL_LENGTH", "SX spill length (sec)"));
 print(caget_table("ACC:SX:EXTRACTION_EFFICIENCY", "SX extraction eff. (%)"));

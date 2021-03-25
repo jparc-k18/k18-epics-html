@@ -24,7 +24,6 @@ print<<<EOF
    }
    </script>
    <br>
-   <br>
    <ul class="sidemenu">
    <li><a href="epics_channel_list.php">EPICS channel list</a></li>
    <li><a href="acc_status.php">Acc. Status</a></li>
@@ -36,7 +35,6 @@ print<<<EOF
    <li><a href="mppc.php">MPPC Bias Control</a></li>
    <li><a href="shs.php">Hyperon Spectrometer</a></li>
    </ul>
-   <br>
    <ul class="sidemenu">
    <li> caenhv1
      <ul>
@@ -53,17 +51,15 @@ print<<<EOF
    </li>
    <li> caenhv3
      <ul>
-       <li><a href="caenhv.php?board=Mod. A1733&desc=Neg. 4KV 2mA&host=192.168.30.12&type=SY1527&crate=3&slot=0&maxch=12">Slot#0 (LC)</a></li>
-       <li><a href="caenhv.php?board=Mod. A1733&desc=Neg. 4KV 2mA&host=192.168.30.12&type=SY1527&crate=3&slot=2&maxch=12">Slot#2 (LC)</a></li>
-       <li><a href="caenhv.php?board=Mod. A1733&desc=Neg. 4KV 2mA&host=192.168.30.12&type=SY1527&crate=3&slot=4&maxch=12">Slot#4 (LC)</a></li>
-       <li><a href="caenhv.php?board=Mod. A1535&desc=Neg. 3.5KV 3mA&host=192.168.30.12&type=SY1527&crate=3&slot=6&maxch=24">Slot#6 (LC)</a></li>
+       <li><a href="caenhv.php?board=Mod. A7435S&desc=Neg. 3.5KV 3.5mA&host=192.168.30.12&type=SY1527&crate=3&slot=2&maxch=24">Slot#2 (WC)</a></li>
+       <li><a href="caenhv.php?board=Mod. A1535&desc=Neg. 3.5KV 3mA&host=192.168.30.12&type=SY1527&crate=3&slot=6&maxch=24">Slot#6 (WC)</a></li>
        <li><a href="caenhv.php?board=Mod. A1535&desc=Neg. 3.5KV 3mA&host=192.168.30.12&type=SY1527&crate=3&slot=9&maxch=24">Slot#9 (TOF)</a></li>
-       <li><a href="caenhv.php?board=Mod. A1535&desc=Neg. 3.5KV 3mA&host=192.168.30.12&type=SY1527&crate=3&slot=12&maxch=24">Slot#12 (TOF)</a></li>
+       <li><a href="caenhv.php?board=Mod. A7435S&desc=Neg. 3.5KV 3.5mA&host=192.168.30.12&type=SY1527&crate=3&slot=13&maxch=24">Slot#13 (TOF)</a></li>
      </ul>
    </li>
    <li> caenhv4
      <ul>
-       <li><a href="caenhv.php?board=Mod. A1821&desc=Neg. 3KV 200uA&host=192.168.30.92&type=SY2527&crate=4&slot=4&maxch=12">Slot#4 (SDC23)</a></li>
+       <li><a href="caenhv.php?board=Mod. A7030D&desc=Neg. 3KV 1mA&host=192.168.30.92&type=SY2527&crate=4&slot=0&maxch=12">Slot#0 (SDC23)</a></li>
      </ul>
    </li>
    <li> caenhv5
@@ -71,10 +67,11 @@ print<<<EOF
        <li><a href="caenhv.php?board=Mod. A1526&desc=Neg. 15KV 1mA&host=192.168.30.15&type=SY5527&crate=5&slot=0&maxch=6">Slot#0 (HypTPC)</a></li>
      </ul>
    </li>
+     <!-- <li><a href="archive.php">Archive</a></li> -->
    </ul>
 EOF;
-/* echo '<br/><br/>'; */
-/* echo '&ensp;&ensp;&ensp;<a href="print_epics.php" target="_blank">print epics sheet</a>'; */
-/* echo '<br/><br/>'; */
+echo '<br/><br/>';
+echo '&ensp;&ensp;&ensp;<a href="print_epics.php" target="_blank">print epics sheet</a>';
+echo '<br/><br/>';
 echo '&ensp;&ensp;&ensp;<a href="http://k18server.intra.j-parc.jp/e03">back</a>';
 ?>

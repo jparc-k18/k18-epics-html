@@ -9,8 +9,7 @@
    <PRE>
 <?php
    echo "\n";
-   #echo shell_exec("sh print/pdfcrop.sh make_mppc_table.php");
-   echo shell_exec("sh print_check.sh");
+   echo shell_exec("sh print_check.sh 2>&1");
    echo "\n";
 ?>
 <p><a href="#" onClick="window.close();">Close</a></p>

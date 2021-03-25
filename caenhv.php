@@ -1,6 +1,6 @@
 <html>
 <head>
-<title>K1.8 status caenhv1-0</title>
+<title>K1.8 status CAENHV</title>
 <link rel="stylesheet" type="text/css" href="body.css">
    <script src="http://ajax.googleapis.com/ajax/libs/jquery/3.3.1/jquery.min.js"></script>
    </head>
