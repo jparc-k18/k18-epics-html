@@ -27,6 +27,7 @@ print<<<EOF
    <ul class="sidemenu">
    <li><a href="epics_channel_list.php">EPICS channel list</a></li>
    <li><a href="acc_status.php">Acc. Status</a></li>
+   <li><a href="pps_status.php">PPS Status</a></li>
    <li><a href="magnet.php">Magnets</a></li>
    <li><a href="separator.php">Separators</a> (<a href="separator.php?sound=on">w/alarm</a>)</li>
    <li><a href="slit.php">Beam Slits</a></li>
@@ -73,5 +74,5 @@ EOF;
 echo '<br/><br/>';
 echo '&ensp;&ensp;&ensp;<a href="print_epics.php" target="_blank">print epics sheet</a>';
 echo '<br/><br/>';
-echo '&ensp;&ensp;&ensp;<a href="http://k18server.intra.j-parc.jp/e03">back</a>';
+echo '&ensp;&ensp;&ensp;<a href="http://k18server.intra.j-parc.jp/e42">back</a>';
 ?>

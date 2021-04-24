@@ -1,11 +1,13 @@
 <?php
 require "putenv.php";
 
+putenv("EPICS_CA_ADDR_LIST=192.153.109.232");
+
 function caget_ess_table($NAME, $PV)
 {
-  exec("caget -w 1 -t $NAME:$PV:VSET", $val1, $ret1);
-  exec("caget -w 1 -t $NAME:$PV:VMON", $val2, $ret2);
-  exec("caget -w 1 -t $NAME:$PV:IMON", $val3, $ret3);
+  exec("caget -w 1 -t HDESS:K18_".$NAME.":".$PV."_VSET", $val1, $ret1);
+  exec("caget -w 1 -t HDESS:K18_".$NAME.":".$PV."_VMON", $val2, $ret2);
+  exec("caget -w 1 -t HDESS:K18_".$NAME.":".$PV."_IMON", $val3, $ret3);
 
   $out  = '<tr>';
   $out .= '<td align="center" width="31%">'.$PV.'</td>';
@@ -30,7 +32,7 @@ function caget_ess_table($NAME, $PV)
 
 function caget_ccg_table($NAME)
 {
-  exec("caget -w 1 -t $NAME:CCG", $val1, $ret1);
+  exec("caget -w 1 -t HDESS:K18_".$NAME.":CCG_PMON", $val1, $ret1);
 
   $out  = '<tr>';
   $out .= '<td align="center" width="31%">'.$NAME.'</td>';

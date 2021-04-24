@@ -146,8 +146,8 @@ function caget_output_table($NAME, $PV1, $PV2, $PV3)
     $out .= '<td align="center" width="22%">n/a</td>';
     $out .= '<td align="center" width="20%">n/a</td>';
   }
-  if($ret3==0 and $subval3[1]>=0){
-    $out .= '<td align="center" width="20%">'.$subval3[1].'</td>';
+  if($ret3==0 and $subval3[0]>=0){
+    $out .= '<td align="center" width="20%">'.$subval3[0].'</td>';
   }else{
     $out .= '<td align="center" width="20%">n/a</td>';
   }

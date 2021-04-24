@@ -1,5 +1,6 @@
 <?php // -*- php -*-
 require "putenv.php";
+putenv("EPICS_CA_ADDR_LIST=192.153.109.232");
 
 function caget_table($PV, $NAME)
 {
@@ -18,7 +19,7 @@ function caget_table($PV, $NAME)
 
 function caget_table2($PV, $NAME)
 {
-  exec("caget -w 10 -f 1 -t $PV", $val, $ret);
+  exec("caget -w 1 -f 1 -t $PV", $val, $ret);
 
   $out  = '<tr>';
   $out .= '<td align="center" width="50%">'.$NAME.'</td>';
@@ -33,7 +34,7 @@ function caget_table2($PV, $NAME)
 
 function caget_table3($PV, $NAME)
 {
-  exec("caget -w 10 -t $PV", $val, $ret);
+  exec("caget -w 1 -t $PV", $val, $ret);
 
   $out  = '<tr>';
   $out .= '<td align="center" width="50%">'.$NAME.'</td>';
@@ -48,7 +49,7 @@ function caget_table3($PV, $NAME)
 
 function caget_table4($PV, $NAME)
 {
-  exec("caget -w 10 -f 3 -t $PV", $val, $ret);
+  exec("caget -w 1 -f 3 -t $PV", $val, $ret);
 
   $out  = '<tr>';
   $out .= '<td align="center" width="50%">'.$NAME.'</td>';
@@ -63,20 +64,12 @@ function caget_table4($PV, $NAME)
 
 function caget_table5($PV, $NAME)
 {
-  exec("caget -w 10 -t $PV", $val, $ret);
+  exec("caget -w 1 -s -t $PV", $val, $ret);
 
   $out  = '<tr>';
   $out .= '<td align="center" width="50%">'.$NAME.'</td>';
-  if($ret==0 && $val[0]==22){
-    $out .= '<td align="center" width="50%">A-Defocus+Boff</td>';
-  }else if($ret==0 && $val[0]==21){
-    $out .= '<td align="center" width="50%">A-Defocus+Bon</td>';
-  }else if($ret==0 && $val[0]==12){
-    $out .= '<td align="center" width="50%">A-Focus+Boff</td>';
-  }else if($ret==0 && $val[0]==11){
-    $out .= '<td align="center" width="50%">A-Focus+Bon</td>';
-  }else if($ret==0 && $val[0]==100){
-    $out .= '<td align="center" width="50%">Other</td>';
+  if($ret==0){
+    $out .= '<td align="center" width="50%">'.$val[0].'</td>';
   }else{
     $out .= '<td align="center" width="50%">Unknown</td>';
   }
@@ -87,17 +80,17 @@ function caget_table5($PV, $NAME)
 echo '<table border="1" width="600" cellspacing="0" cellpadding="0" align="left">';
 echo '<caption>Accelerator Status</caption>';
 
-print(caget_table5("ACC:HD:MODE", "HD mode"));
-print(caget_table3("ACC:RUN_NUMBER", "Run number"));
-print(caget_table("ACC:MR:POWER", "MR Power (kW)"));
-print(caget_table2("ACC:MR:INTENSITY", "MR Intensity (PPP)"));
-print(caget_table3("ACC:MR:OPERATION_CYCLE", "MR Operation Cycle (ms)"));
-print(caget_table("ACC:SX:DUTY", "SX Duty (%)"));
-print(caget_table("ACC:SX:SPILL_LENGTH", "SX spill length (sec)"));
-print(caget_table("ACC:SX:EXTRACTION_EFFICIENCY", "SX extraction eff. (%)"));
-print(caget_table("ACC:HD:POWER", "HD Power (kW)"));
-print(caget_table2("ACC:HD:INTENSITY", "HD Intensity (PPP)"));
-print(caget_table2("ACC:HD:BINTENSITY", "HD BIntensity (PPP)"));
+print(caget_table5("HDSYS:OPR:MODE", "HD mode"));
+print(caget_table3("HDSYS:RUN_NO", "Run number"));
+print(caget_table("HDSYS:MR_POWER", "MR Power (kW)"));
+print(caget_table2("HDMON:MR_P3:INTENSITY", "MR Intensity (PPP)"));
+print(caget_table3("HDSYS:MR_CYCLE", "MR Operation Cycle (s)"));
+print(caget_table("MRSLW:SXOPR_D2:VAL:DUTY", "SX Duty (%)"));
+print(caget_table("MRSLW:SXOPR_D2:VAL:SpLen", "SX spill length (sec)"));
+print(caget_table("MRSLW:SXOPR_D2:VAL:ExtEffi", "SX extraction eff. (%)"));
+print(caget_table("HDMON:SYIM:POWER", "HD Power (kW)"));
+print(caget_table2("HDMON:SYIM:INTENSITY", "HD Intensity (PPP)"));
+print(caget_table2("HDMON:BDMPIM:INTENSITY", "HD BIntensity (PPP)"));
 
 echo '</table>';
 
@@ -108,10 +101,10 @@ echo '<br>';
 echo '<table border="1" width="600" cellspacing="0" cellpadding="0" align="left">';
 echo '<caption><br>Beam Profile (mm) @ T1 target</caption>';
 
-print(caget_table4("ACC:HD:T1_MEAN_X", "Mean(X)"));
-print(caget_table4("ACC:HD:T1_MEAN_Y", "Mean(Y)"));
-print(caget_table4("ACC:HD:T1_SIGMA_X", "Sigma(X)"));
-print(caget_table4("ACC:HD:T1_SIGMA_Y", "Sigma(Y)"));
+print(caget_table4("HDRGPM:T1IN:MEAN_X", "Mean(X)"));
+print(caget_table4("HDRGPM:T1IN:MEAN_Y", "Mean(Y)"));
+print(caget_table4("HDRGPM:T1IN:SIGMA_X", "Sigma(X)"));
+print(caget_table4("HDRGPM:T1IN:SIGMA_Y", "Sigma(Y)"));
 
 echo '</table>';
 
