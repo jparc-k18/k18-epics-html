@@ -20,9 +20,9 @@ echo '<tr>';
 echo '<td align="center" width="10%">Ch</td>';
 echo '<td align="center" width="20%">Device</td>';
 echo '<td align="center" width="15%">V0Set(V)</td>';
-echo '<td align="center" width="15%">I0Set(uA)</td>';
+echo '<td align="center" width="15%">I0Set(&mu;A)</td>';
 echo '<td align="center" width="15%">VMon(V)</td>';
-echo '<td align="center" width="15%">IMon(uA)</td>';
+echo '<td align="center" width="15%">IMon(&mu;A)</td>';
 echo '<td align="center" width="10%">Pw</td>';
 echo '</tr>';
 

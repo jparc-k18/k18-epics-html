@@ -35,9 +35,9 @@ function caget_ccg_table($NAME)
   exec("caget -w 1 -t HDESS:K18_".$NAME.":CCG_PMON", $val1, $ret1);
 
   $out  = '<tr>';
-  $out .= '<td align="center" width="31%">'.$NAME.'</td>';
+  $out .= '<td align="center" width="31%">'.$NAME.' (Pa)</td>';
   if($ret1==0){
-    $out .= '<td align="center" width="69%">'.$val1[0].'</td>';
+    $out .= '<td align="center" width="69%">'.sprintf('%.3e',$val1[0]).'</td>';
   }else{
     $out .= '<td align="center" width="69%">n/a</td>';
   }
@@ -52,7 +52,7 @@ echo '<tr>';
 echo '<td align="center" width="31%">Electrode</td>';
 echo '<td align="center" width="23%">VSET(kV)</td>';
 echo '<td align="center" width="23%">VMON(kV)</td>';
-echo '<td align="center" width="23%">IMON(μA)</td>';
+echo '<td align="center" width="23%">IMON(&mu;A)</td>';
 echo '</tr>';
 
 print(caget_ess_table("ESS1","POS"));
@@ -69,7 +69,7 @@ echo '<tr>';
 echo '<td align="center" width="31%">Electrode</td>';
 echo '<td align="center" width="23%">VSET(kV)</td>';
 echo '<td align="center" width="23%">VMON(kV)</td>';
-echo '<td align="center" width="23%">IMON(μA)</td>';
+echo '<td align="center" width="23%">IMON(&mu;A)</td>';
 echo '</tr>';
 
 print(caget_ess_table("ESS2", "POS"));

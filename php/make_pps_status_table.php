@@ -88,9 +88,9 @@ echo '</table>';
 echo '<br>';
 echo '<table border="1" width="600" cellspacing="0" cellpadding="0" align="left">';
 echo '<caption><br>Radiation Level</caption>';
-print(caget_table("RADHD:ORG0201G:VAL:LEVEL", "ORG0201G"));
-print(caget_table("RADHD:ORG0201N:VAL:LEVEL", "ORG0201N"));
-print(caget_table("RADHD:ORG0202G:VAL:LEVEL", "ORG0202G"));
-print(caget_table("RADHD:ORG0202N:VAL:LEVEL", "ORG0202N"));
+print(caget_table("RADHD:ORG0201G:VAL:LEVEL", "ORG0201G (&mu;Sv/h)"));
+print(caget_table("RADHD:ORG0201N:VAL:LEVEL", "ORG0201N (&mu;Sv/h)"));
+print(caget_table("RADHD:ORG0202G:VAL:LEVEL", "ORG0202G (&mu;Sv/h)"));
+print(caget_table("RADHD:ORG0202N:VAL:LEVEL", "ORG0202N (&mu;Sv/h)"));
 echo '</table>';
 ?>

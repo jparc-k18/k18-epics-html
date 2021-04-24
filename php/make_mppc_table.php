@@ -42,7 +42,7 @@ function caget_mppc_table($NAME, $IP, $DEVICE, $N)
   $out .= '<td align="center" width="10%">Power</td>';
   $out .= '<td align="center" width="15%">VSet(V)</td>';
   $out .= '<td align="center" width="15%">VMon(V)</td>';
-  $out .= '<td align="center" width="15%">IMon(uA)</td>';
+  $out .= '<td align="center" width="15%">IMon(&mu;A)</td>';
   $out .= '<td align="center" width="15%">Temp.(°C)</td>';
   $out .= '</tr>';
   for($i = 0; $i<$N; $i++){
@@ -76,8 +76,10 @@ function caget_mppc_table($NAME, $IP, $DEVICE, $N)
 print(caget_mppc_table("BFT", "192.168.30.81",
 		       array("BFT-U", "BFT-D"), 2));
 print(caget_mppc_table("SFT", "192.168.30.80",
-		       array("SFT-X", "SFT-UV", "PiID", "SCH 01-32",
-			     "SCH 33-64", "FHT1-UD", "FHT2-U", "FHT2-D"), 8));
+		       array("HTOF-U", "HTOF-D", "HTOF-BEAM", "SCH 01-16",
+			     "SCH 17-64", "BH2", "BVH", "-"), 8)); /* print(caget_mppc_table("SFT", "192.168.30.80",
+/* 		       array("SFT-X", "SFT-UV", "PiID", "SCH 01-32", */
+/* 			     "SCH 33-64", "FHT1-UD", "FHT2-U", "FHT2-D"), 8)); */
 /* print(caget_mppc_table("CFT", "192.168.30.82", */
 /* 		       array("CFT-PHI1", "CFT-U1", "CFT-PHI2", "CFT-V2", */
 /* 			     "CFT-PHI3", "CFT-U3", "CFT-PHI4", "CFT-V4"), 8)); */
