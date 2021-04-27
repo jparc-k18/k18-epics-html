@@ -71,6 +71,22 @@ function caget_air_table_tr72nw($NAME, $PV1, $PV2)
   return $out;
 }
 
+function caget_bh2($NAME, $PV)
+{
+  $ret=1;
+  if($PV !="") exec("caget -w 1 -f 1 -t $PV", $val, $ret);
+  $subval = explode(" ",$val[0]);
+  $out  = '<tr>';
+  $out .= '<td align="center" width="240">'.$NAME.'</td>';
+  if($ret==0){
+    $out .= '<td align="center" width="120">'.$subval[0].'</td>';
+  }else{
+    $out .= '<td align="center" width="120">n/a</td>';
+  }
+  $out .= '</tr>';
+  return $out;
+}
+
 function caget_air_table_gl840($NAME, $PV)
 {
   $ret=1;
@@ -95,7 +111,7 @@ function caget_air_table_gl840($NAME, $PV)
   return $out;
 }
 
-//Air Conditions------------------------------------------------------------------
+// Air Conditions _____________________________________________________________
 echo '<table border="1" width="600" cellspacing="0" cellpadding="0" align="left">';
 echo '<caption>Air Conditions</caption>';
 echo '<tr>';
@@ -112,6 +128,19 @@ print(caget_air_table_tr72nw("HypTPC", "AIR:TPC:TEMP", "AIR:TPC:HUMI"));
 echo '</table>';
 
 echo '<br>';
+
+// BH2 Conditions _____________________________________________________________
+echo '<table border="1" width="360" cellspacing="0" cellpadding="0" align="left">';
+echo '<caption><br>BH2 MPPC Conditions</caption>';
+echo '<tr>';
+echo '<td align="center" width="240">Position</td>';
+echo '<td align="center" width="120">Temp.(°C)</td>';
+echo '</tr>';
+print(caget_bh2("BH2-8D", "BH2:8D:TEMP"));
+print(caget_bh2("BH2-8U", "BH2:8U:TEMP"));
+print(caget_bh2("BH2-1D", "BH2:1D:TEMP"));
+print(caget_bh2("BH2-1U", "BH2:1U:TEMP"));
+echo '</table>';
 
 //BGO Temp.------------------------------------------------------------------
 /* echo '<table border="1" width="360" cellspacing="0" cellpadding="0" align="left">'; */
