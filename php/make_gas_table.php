@@ -155,6 +155,53 @@ function caget_output_table($NAME, $PV1, $PV2, $PV3)
   return $out;
 }
 
+//_____________________________________________________________________________
+function caget_output_table2($NAME, $PV1, $PV2, $PV3, $PV4)
+{
+  $ret1=1;
+  $ret2=1;
+  $ret3=1;
+  $ret4=1;
+  if($PV1 !="") exec("caget -w 1 -t -f 3 $PV1", $val1, $ret1);
+  if($PV2 !="") exec("caget -w 1 -t -f 2 $PV2", $val2, $ret2);
+  if($PV3 !="") exec("caget -w 1 -t -f 2 $PV3", $val3, $ret3);
+  if($PV4 !="") exec("caget -w 1 -t -f 0 $PV4", $val4, $ret4);
+
+  $subval1 = explode(" ",$val1[0]);
+  $subval2 = explode(" ",$val2[0]);
+  $subval3 = explode(" ",$val3[0]);
+  $subval4 = explode(" ",$val4[0]);
+
+  $out  = '<tr>';
+  $out .= '<td align="center" width="16%">'.$NAME.'</td>';
+  if($ret1==0 and $subval1[0]>=0){
+    $out .= '<td align="center" width="22%">'.$subval1[0].'</td>';
+  }else{
+    $out .= '<td align="center" width="22%">n/a</td>';
+  }
+  if($ret2==0 and $subval2[0]>0){
+    $out .= '<td align="center" width="22%">'.$subval2[0].'</td>';
+  }else{
+    if($ret2==0 and $subval2[0]==0){
+      $out .= '<td align="center" width="22%">>100</td>';
+    }else{
+      $out .= '<td align="center" width="22%">n/a</td>';
+    }
+  }
+  if($ret3==0 and $subval3[0]>=0){
+    $out .= '<td align="center" width="20%">'.$subval3[0].'</td>';
+  }else{
+    $out .= '<td align="center" width="20%">n/a</td>';
+  }
+  if($ret4==0 and $subval4[0]>=0){
+    $out .= '<td align="center" width="20%">'.$subval4[0].'</td>';
+  }else{
+    $out .= '<td align="center" width="20%">n/a</td>';
+  }
+  $out .= '</tr>';
+  return $out;
+}
+
 // GAS Pressure _______________________________________________________________
 echo '<table border="1" width="600" cellspacing="0" cellpadding="0" align="left">';
 echo '<caption><br>Gas Pressures</caption>';
@@ -190,13 +237,13 @@ echo '<caption><br>Gas Outputs</caption>';
 echo '<tr>';
 echo '<td align="center" width="16%">Name</td>';
 echo '<td align="center" width="22%">Valve (V)</td>';
-echo '<td align="center" width="22%">Dew Point (°C)</td>';
+echo '<td align="center" width="22%">Oxygen (ppm)</td>';
 echo '<td align="center" width="20%">Moisture (ppm)</td>';
 /* echo '<td align="center" width="20%">Oxy. (ppm)</td>'; */
 echo '<td align="center" width="20%">Spark (/min)</td>';
 echo '</tr>';
-print(caget_output_table("TPC", "GAS:TPC:VALV",
-			 "GAS:TPC:DEW", "TPC:SPARK"));
+print(caget_output_table2("TPC", "GAS:TPC:VALV", "GAS:TPC:OXY",
+			  "GAS:TPC:MOI", "TPC:SPARK"));
 echo '</table>';
 
 ?>
