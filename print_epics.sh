@@ -5,8 +5,8 @@ set -e
 stdout=/dev/null
 stderr=/dev/null
 
-#stdout=/dev/stdout
-#stderr=/dev/stderr
+# stdout=/dev/stdout
+# stderr=/dev/stderr
 
 density=400
 
@@ -36,7 +36,7 @@ target=(
   make_slit_table.php
   make_mppc_table.php
   make_gas_table.php
-  make_temp_table.php
+  "make_caenhv_table.php?board=Mod._A1526&desc=Neg._15kV_1mA&host=192.168.30.15&type=SY5527&crate=5&slot=0&maxch=6"
   "make_caenhv_table.php?board=Mod._A1535&desc=Neg._3.5kV_3mA&host=192.168.30.10&type=SY2527&crate=1&slot=0&maxch=24"
   "make_caenhv_table.php?board=Mod._A1832&desc=Neg._6kV_200uA&host=192.168.30.11&type=SY2527&crate=2&slot=0&maxch=12"
   "make_caenhv_table.php?board=Mod._A1535&desc=Pos._3.5kV_3mA&host=192.168.30.11&type=SY2527&crate=2&slot=2&maxch=24"
@@ -47,7 +47,9 @@ target=(
   "make_caenhv_table.php?board=Mod._A1535&desc=Neg._3.5kV_3mA&host=192.168.30.12&type=SY1527&crate=3&slot=9&maxch=24"
   "make_caenhv_table.php?board=Mod._A7435S&desc=Neg._3.5kV_3.5mA&host=192.168.30.12&type=SY1527&crate=3&slot=13&maxch=24"
   "make_caenhv_table.php?board=Mod._A7030D&desc=Neg._3kV_1mA&host=192.168.30.92&type=SY2527&crate=4&slot=0&maxch=12"
-  "make_caenhv_table.php?board=Mod._A1526&desc=Neg._15kV_1mA&host=192.168.30.15&type=SY5527&crate=5&slot=0&maxch=6"
+  make_temp_table.php
+  make_shs_table.php
+  make_pps_status_table.php # 19
 )
 
 echo -e "\n${#target[@]} pages will be processed\n"
@@ -91,9 +93,13 @@ convert -append -density $density -colorspace RGB \
     	/tmp/tmp_c05.pdf /tmp/tmp_c06.pdf \
 	/tmp/tmp_c05-c06.pdf >$stdout 2>$stderr &
 
-# convert -append -density $density -colorspace RGB \
-#     	/tmp/tmp_c16.pdf /tmp/tmp_c17.pdf \
-# 	/tmp/tmp_c16-c17.pdf >$stdout 2>$stderr &
+convert -append -density $density -colorspace RGB \
+    	/tmp/tmp_c16.pdf /tmp/tmp_c17.pdf \
+	/tmp/tmp_c16-c17.pdf >$stdout 2>$stderr &
+
+convert -append -density $density -colorspace RGB \
+    	/tmp/tmp_c19.pdf /tmp/tmp_c08.pdf \
+	/tmp/tmp_c08-c19.pdf >$stdout 2>$stderr &
 
 while true
 do
@@ -101,7 +107,8 @@ do
   if [ ! -f /tmp/tmp_c00-c01.pdf ]; then continue; fi
   if [ ! -f /tmp/tmp_c03-c04.pdf ]; then continue; fi
   if [ ! -f /tmp/tmp_c05-c06.pdf ]; then continue; fi
-  # if [ ! -f /tmp/tmp_c16-c17.pdf ]; then continue; fi
+  if [ ! -f /tmp/tmp_c16-c17.pdf ]; then continue; fi
+  if [ ! -f /tmp/tmp_c08-c19.pdf ]; then continue; fi
   sleep 0.2
   break
 done
@@ -113,9 +120,12 @@ pdfcrop --margins "$margins" /tmp/tmp_c03-c04.pdf /tmp/tmp_c03-c04.pdf \
 	>$stdout 2>$stderr
 pdfcrop --margins "$margins" /tmp/tmp_c05-c06.pdf /tmp/tmp_c05-c06.pdf \
 	>$stdout 2>$stderr
-# pdfcrop --margins "$margins" /tmp/tmp_c16-c17.pdf /tmp/tmp_c16-c17.pdf
+pdfcrop --margins "$margins" /tmp/tmp_c16-c17.pdf /tmp/tmp_c16-c17.pdf \
+	>$stdout 2>$stderr
+pdfcrop --margins "$margins" /tmp/tmp_c08-c19.pdf /tmp/tmp_c08-c19.pdf \
+	>$stdout 2>$stderr
 
-for pdf in c00-c01 c03-c04 #c16-c17 #c05-c06
+for pdf in c00-c01 c03-c04 c16-c17 c08-c19
 do
   rot=270
   mogrify -rotate $rot -density $density -colorspace RGB \
@@ -128,7 +138,7 @@ pdfjoin --no-landscape \
 	/tmp/tmp_c03-c04.pdf \
 	/tmp/tmp_c05-c06.pdf \
 	/tmp/tmp_c07.pdf \
-	/tmp/tmp_c08.pdf \
+	/tmp/tmp_c08-c19.pdf \
 	/tmp/tmp_c09.pdf \
 	/tmp/tmp_c10.pdf \
 	/tmp/tmp_c11.pdf \
@@ -136,11 +146,11 @@ pdfjoin --no-landscape \
 	/tmp/tmp_c13.pdf \
 	/tmp/tmp_c14.pdf \
 	/tmp/tmp_c15.pdf \
-	/tmp/tmp_c16.pdf \
-	/tmp/tmp_c17.pdf \
+	/tmp/tmp_c16-c17.pdf \
+	/tmp/tmp_c18.pdf \
 	>$stdout 2>$stderr
 
-end=tmp_c17
+end=tmp_c18
 
 pdfnup --a4paper --no-landscape --nup 5x3 /tmp/$end-joined.pdf \
        >$stdout 2>$stderr
