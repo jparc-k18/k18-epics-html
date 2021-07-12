@@ -83,7 +83,8 @@ echo '<caption>Accelerator Status</caption>';
 print(caget_table5("HDSYS:OPR:MODE", "HD mode"));
 print(caget_table3("HDSYS:RUN_NO", "Run number"));
 print(caget_table3("HDSYS:SHOT_NO", "Shot number"));
-print(caget_table("HDSYS:MR_POWER", "MR Power (kW)"));
+print(caget_table("MRMON:DCCT_073_1:VAL:MRPWR", "MR Power (kW)"));
+/* print(caget_table("HDSYS:MR_POWER", "MR Power (kW)")); */
 print(caget_table2("HDMON:MR_P3:INTENSITY", "MR Intensity (PPP)"));
 print(caget_table3("HDSYS:MR_CYCLE", "MR Operation Cycle (s)"));
 print(caget_table("MRSLW:SXOPR_D2:VAL:DUTY", "SX Duty (%)"));
