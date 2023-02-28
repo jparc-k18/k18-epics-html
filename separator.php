@@ -1,3 +1,4 @@
+<!DOCTYPE html>
 <html>
 <head>
 <title>K1.8 status ess</title>
@@ -9,6 +10,9 @@
        audioElem = new Audio();
        audioElem.src = "alarm_sound.wav";
        audioElem.play();
+     }
+     function flashScreen(){
+       $("#content").fadeOut(50).fadeIn(50).fadeOut(50).fadeIn(50);
      }
    </script>
    </head>
@@ -32,6 +36,7 @@
 	 function(html){
 	   if(Number(html)>0){
 	       playSound();
+	       flashScreen();
 	   }
 	 },
 	 function(){

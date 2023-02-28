@@ -1,3 +1,4 @@
+<!DOCTYPE html>
 <html>
 <head>
 <title>K1.8 status acc</title>

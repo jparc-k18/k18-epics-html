@@ -1,3 +1,4 @@
+<!DOCTYPE html>
 <?php // -*- php -*-
 print<<<EOF
    <big><b>&ensp;&ensp;&ensp;K1.8 Status</b></big>
@@ -34,45 +35,47 @@ print<<<EOF
    <li><a href="temp.php">Air Conditions</a></li>
    <li><a href="gas.php">Gas Conditions</a></li>
    <li><a href="mppc.php">MPPC Bias Control</a></li>
-   <li><a href="shs.php">Hyperon Spectrometer</a></li>
+   <!-- <li><a href="shs.php">Hyperon Spectrometer</a></li> -->
    </ul>
    <ul class="sidemenu">
    <li> caenhv1
      <ul>
-       <li><a href="caenhv.php?board=Mod. A1535&desc=Neg. 3.5KV 3mA&host=192.168.30.10&type=SY2527&crate=1&slot=0&maxch=24">Slot#0 (BH1)</a></li>
+       <li><a href="caenhv.php?board=Mod. A1733&desc=Neg. 4KV 2mA&host=192.168.30.10&type=SY2527&crate=1&slot=3&maxch=12">Slot#3 (RC)</a></li>
      </ul>
    </li>
    <li> caenhv2
      <ul>
-       <li><a href="caenhv.php?board=Mod. A1832&desc=Neg. 6KV 200uA&host=192.168.30.11&type=SY2527&crate=2&slot=0&maxch=12">Slot#0 (SDC1)</a></li>
+       <li><a href="caenhv.php?board=Mod. A1832&desc=Neg. 6KV 200uA&host=192.168.30.11&type=SY2527&crate=2&slot=0&maxch=12">Slot#0 (SDC12)</a></li>
        <li><a href="caenhv.php?board=Mod. A1535&desc=Pos. 3.5KV 3mA&host=192.168.30.11&type=SY2527&crate=2&slot=2&maxch=24">Slot#2 (SAC)</a></li>
        <li><a href="caenhv.php?board=Mod. A1832&desc=Neg. 6KV 200uA&host=192.168.30.11&type=SY2527&crate=2&slot=6&maxch=12">Slot#6 (BC34)</a></li>
-       <li><a href="caenhv.php?board=Mod. A1535&desc=Neg. 3.5KV 3mA&host=192.168.30.11&type=SY2527&crate=2&slot=13&maxch=24">Slot#13 (BH2)</a></li>
+     <!-- <li><a href="caenhv.php?board=Mod. A1535&desc=Neg. 3.5KV 3mA&host=192.168.30.11&type=SY2527&crate=2&slot=13&maxch=24">Slot#13 (BH2)</a></li> -->
      </ul>
    </li>
    <li> caenhv3
      <ul>
-       <li><a href="caenhv.php?board=Mod. A7435S&desc=Neg. 3.5KV 3.5mA&host=192.168.30.12&type=SY1527&crate=3&slot=2&maxch=24">Slot#2 (WC)</a></li>
-       <li><a href="caenhv.php?board=Mod. A1535&desc=Neg. 3.5KV 3mA&host=192.168.30.12&type=SY1527&crate=3&slot=6&maxch=24">Slot#6 (WC)</a></li>
-       <li><a href="caenhv.php?board=Mod. A1535&desc=Neg. 3.5KV 3mA&host=192.168.30.12&type=SY1527&crate=3&slot=9&maxch=24">Slot#9 (TOF)</a></li>
-       <li><a href="caenhv.php?board=Mod. A7435S&desc=Neg. 3.5KV 3.5mA&host=192.168.30.12&type=SY1527&crate=3&slot=13&maxch=24">Slot#13 (TOF)</a></li>
+       <li><a href="caenhv.php?board=Mod. A7435S&desc=Neg. 3.5KV 3.5mA&host=192.168.30.12&type=SY1527&crate=3&slot=3&maxch=24">Slot#3 (TOF-U)</a></li>
+       <li><a href="caenhv.php?board=Mod. A1535&desc=Neg. 3.5KV 3mA&host=192.168.30.12&type=SY1527&crate=3&slot=6&maxch=24">Slot#6 (TOF-D)</a></li>
+       <li><a href="caenhv.php?board=Mod. A1535&desc=Neg. 3.5KV 3mA&host=192.168.30.12&type=SY1527&crate=3&slot=9&maxch=24">Slot#9 (WC-U)</a></li>
+       <li><a href="caenhv.php?board=Mod. A7435S&desc=Neg. 3.5KV 3.5mA&host=192.168.30.12&type=SY1527&crate=3&slot=13&maxch=24">Slot#13 (WC-D)</a></li>
      </ul>
    </li>
    <li> caenhv4
      <ul>
-       <li><a href="caenhv.php?board=Mod. A7030D&desc=Neg. 3KV 1mA&host=192.168.30.92&type=SY2527&crate=4&slot=0&maxch=12">Slot#0 (SDC23)</a></li>
+       <li><a href="caenhv.php?board=Mod. A7030D&desc=Neg. 3KV 1mA&host=192.168.30.92&type=SY2527&crate=4&slot=0&maxch=12">Slot#0 (SDC345)</a></li>
      </ul>
    </li>
+     <!--
    <li> caenhv5
      <ul>
        <li><a href="caenhv.php?board=Mod. A1526&desc=Neg. 15KV 1mA&host=192.168.30.15&type=SY5527&crate=5&slot=0&maxch=6">Slot#0 (HypTPC)</a></li>
      </ul>
+     -->
    </li>
      <!-- <li><a href="archive.php">Archive</a></li> -->
    </ul>
 EOF;
 echo '<br/><br/>';
-echo '&ensp;&ensp;&ensp;<a href="print_epics.php" target="_blank">print epics sheet</a>';
+/* echo '&ensp;&ensp;&ensp;<a href="print_epics.php" target="_blank">print epics sheet</a>'; */
 echo '<br/><br/>';
 echo '&ensp;&ensp;&ensp;<a href="http://k18server.intra.j-parc.jp/e42">back</a>';
 ?>
