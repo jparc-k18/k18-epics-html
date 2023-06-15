@@ -7,26 +7,26 @@ function caget_field_table($PV)
   if($PV=="SHS"){
     exec("caget -w 1 -f 6 -t $PV:FLD:HALL", $val1, $ret1);
   }else{
-    exec("caget -w 1 -f 6 -t $PV:Field", $val1, $ret1);
+    exec("caget -w 1 -f 6 -t K18MAG:$PV:FLD", $val1, $ret1);
   }
   $out  = '<tr>';
   $out .= '<td align="center" width="30%">'.$PV.'</td>';
   if($ret1==0){
-    $out .= '<td align="center" width="50%">'.$val1[0].'</td>';
+    $out .= '<td align="center" width="70%">'.$val1[0].'</td>';
   }else{
-    $out .= '<td align="center" width="50%">n/a</td>';
+    $out .= '<td align="center" width="70%">n/a</td>';
   }
 
-  if($PV=="KURAMA"){
-    exec("caget -w 1 -f 3 -t $PV:CUR", $val2, $ret2);
-    if($ret2==0){
-      $out .= '<td align="center" width="20%">'.$val2[0].'</td>';
-    }else{
-      $out .= '<td align="center" width="20%">n/a</td>';
-    }
-  }else{
-    $out .= '<td align="center" width="20%"></td>';
-  }
+  // if($PV=="KURAMA"){
+  //   exec("caget -w 1 -f 3 -t $PV:CUR", $val2, $ret2);
+  //   if($ret2==0){
+  //     $out .= '<td align="center" width="20%">'.$val2[0].'</td>';
+  //   }else{
+  //     $out .= '<td align="center" width="20%">n/a</td>';
+  //   }
+  // }else{
+  //   $out .= '<td align="center" width="20%"></td>';
+  // }
   $out .= '</tr>';
   return $out;
 }
@@ -35,13 +35,13 @@ echo '<table border="1" width="600" cellspacing="0" cellpadding="0" align="left"
 echo '<caption>KURAMA and D4 Fields</caption>';
 echo '<tr>';
 echo '<td align="center" width="30%">Device</td>';
-echo '<td align="center" width="50%">Field (T)</td>';
-echo '<td align="center" width="20%">Current (V)</td>';
+echo '<td align="center" width="70%">Field (T)</td>';
+// echo '<td align="center" width="20%">Current (V)</td>';
 echo '</tr>';
 
 print(caget_field_table("D4"));
-print(caget_field_table("SHS"));
-print(caget_field_table("KURAMA"));
+// print(caget_field_table("SHS"));
+print(caget_field_table("S2SD1"));
 
 echo '</table>';
 

@@ -2,28 +2,20 @@
 require "putenv.php";
 
 //_____________________________________________________________________________
-function caget_gas_table($NAME, $PV1, $PV2)
+function caget_gas_table($NAME, $PV1)
 {
   $ret1=1;
-  $ret2=1;
 
   if($PV1 !="") exec("caget -w 1 -f 1 -t $PV1", $val1, $ret1);
-  if($PV2 !="") exec("caget -w 1 -f 1 -t $PV2", $val2, $ret2);
 
   $subval1 = explode(" ",$val1[0]);
-  $subval2 = explode(" ",$val2[0]);
 
   $out  = '<tr>';
-  $out .= '<td align="center" width="16%">'.$NAME.'</td>';
+  $out .= '<td align="center" width="30%">'.$NAME.'</td>';
   if($ret1==0){
-    $out .= '<td align="center" width="42%">'.$subval1[0].'</td>';
+    $out .= '<td align="center" width="70%">'.$subval1[0].'</td>';
   }else{
-    $out .= '<td align="center" width="42%">n/a</td>';
-  }
-  if($ret2==0){
-    $out .= '<td align="center" width="42%">'.$subval2[0].'</td>';
-  }else{
-    $out .= '<td align="center" width="42%">n/a</td>';
+    $out .= '<td align="center" width="70%">n/a</td>';
   }
 
   $out .= '</tr>';
@@ -206,44 +198,45 @@ function caget_output_table2($NAME, $PV1, $PV2, $PV3, $PV4)
 echo '<table border="1" width="600" cellspacing="0" cellpadding="0" align="left">';
 echo '<caption><br>Gas Pressures</caption>';
 echo '<tr>';
-echo '<td align="center" width="16%">Name</td>';
-echo '<td align="center" width="42%">Differential Pressure (Pa)</td>';
-echo '<td align="center" width="42%">Air Pressure (Pa)</td>';
+echo '<td align="center" width="30%">Name</td>';
+echo '<td align="center" width="70%">Differential Pressure (Pa)</td>';
+// echo '<td align="center" width="42%">Air Pressure (Pa)</td>';
 echo '</tr>';
-print(caget_gas_table("SDC3", "GAS:SDC3:DIFP", ""));
-print(caget_gas_table("SDC4", "GAS:SDC4:DIFP", ""));
-print(caget_gas_table("TPC", "GAS:TPC:DIFP", "GAS:TPC:AIRP"));
+print(caget_gas_table("SDC3", "GAS:SDC3:DIFP"));
+print(caget_gas_table("SDC4", "GAS:SDC4:DIFP"));
+print(caget_gas_table("SDC5", "GAS:SDC5:DIFP"));
+// print(caget_gas_table("TPC", "GAS:TPC:DIFP", "GAS:TPC:AIRP"));
 echo '</table>';
 
 echo '<br>';
 
 // Mass Flow Controller  ______________________________________________________
-echo '<table border="1" width="600" cellspacing="0" cellpadding="0" align="left">';
-print(caget_flow_status("GAS:TPC:STAT"));
-echo '<tr>';
-echo '<td align="center" width="16%">Name</td>';
-echo '<td align="center" width="22%">FSet (cc/min)</td>';
-echo '<td align="center" width="22%">FMon (cc/min)</td>';
-echo '<td align="center" width="20%">VCur (%)</td>';
-echo '<td align="center" width="20%">FTot (L)</td>';
-echo '</tr>';
-print(caget_flow_table("TPC", "GAS:TPC:FSET", "GAS:TPC:FMON",
-		       "GAS:TPC:VCUR", "GAS:TPC:FTOT"));
-echo '</table><br>';
+/* echo '<table border="1" width="600" cellspacing="0" cellpadding="0" align="left">'; */
+/* print(caget_flow_status("GAS:TPC:STAT")); */
+/* echo '<tr>'; */
+/* echo '<td align="center" width="16%">Name</td>'; */
+/* echo '<td align="center" width="22%">FSet (cc/min)</td>'; */
+/* echo '<td align="center" width="22%">FMon (cc/min)</td>'; */
+/* echo '<td align="center" width="20%">VCur (%)</td>'; */
+/* echo '<td align="center" width="20%">FTot (L)</td>'; */
+/* echo '</tr>'; */
+/* print(caget_flow_table("TPC", "GAS:TPC:FSET", "GAS:TPC:FMON", */
+/* 		       "GAS:TPC:VCUR", "GAS:TPC:FTOT")); */
+/* echo '</table><br>'; */
 
 // Output gas  ________________________________________________________________
-echo '<table border="1" width="600" cellspacing="0" cellpadding="0" align="left">';
-echo '<caption><br>Gas Outputs</caption>';
-echo '<tr>';
-echo '<td align="center" width="16%">Name</td>';
-echo '<td align="center" width="22%">Valve (V)</td>';
-echo '<td align="center" width="22%">Oxygen (ppm)</td>';
-echo '<td align="center" width="20%">Moisture (ppm)</td>';
-/* echo '<td align="center" width="20%">Oxy. (ppm)</td>'; */
-echo '<td align="center" width="20%">Spark (/min)</td>';
-echo '</tr>';
-print(caget_output_table2("TPC", "GAS:TPC:VALV", "GAS:TPC:OXY",
-			  "GAS:TPC:MOI", "TPC:SPARK"));
-echo '</table>';
+/* echo '<table border="1" width="600" cellspacing="0" cellpadding="0" align="left">'; */
+/* echo '<caption><br>Gas Outputs</caption>'; */
+/* echo '<tr>'; */
+/* echo '<td align="center" width="16%">Name</td>'; */
+/* echo '<td align="center" width="22%">Valve (V)</td>'; */
+/* echo '<td align="center" width="22%">Oxygen (ppm)</td>'; */
+/* echo '<td align="center" width="20%">Moisture (ppm)</td>'; */
+/* /\* echo '<td align="center" width="20%">Oxy. (ppm)</td>'; *\/ */
+/* echo '<td align="center" width="20%">Spark (/min)</td>'; */
+/* echo '</tr>'; */
+/* print(caget_output_table2("TPC", "GAS:TPC:VALV", "GAS:TPC:OXY", */
+/* 			  "GAS:TPC:MOI", "TPC:SPARK")); */
+/* echo '</table>'; */
 
 ?>

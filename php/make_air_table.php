@@ -156,26 +156,27 @@ echo '<td align="center" width="20%">Humi.(%)</td>';
 echo '<td align="center" width="20%">Dew point temp.(°C)</td>';
 echo '</tr>';
 print(caget_air_table_tr700w("BFT Tent", "AIR:BFT_TENT:TEMP", "AIR:BFT_TENT:HUMI"));
-print(caget_air_table_tr700w("BH2 Tent", "AIR:BH2_TENT:TEMP", "AIR:BH2_TENT:HUMI"));
+print(caget_air_table_tr700w("BH2 Tent", "AIR:BH2_RACK:TEMP", "AIR:BH2_RACK:HUMI"));
 print(caget_air_table_tr72nw_socket("Trigger Rack", "AIR:TRG_RACK:TEMP", "AIR:TRG_RACK:HUMI"));
-print(caget_air_table_tr700w("KURAMA Tent", "AIR:KURAMA_TENT:TEMP", "AIR:KURAMA_TENT:HUMI"));
-print(caget_air_table_tr700w("SCH", "AIR:SCH:TEMP", "AIR:SCH:HUMI"));
-print(caget_air_table_tr72nw("HypTPC", "AIR:TPC:TEMP", "AIR:TPC:HUMI"));
+print(caget_air_table_tr700w("WC Up", "AIR:WCU:TEMP", "AIR:WCU:HUMI"));
+print(caget_air_table_tr700w("WC Down", "AIR:WCD:TEMP", "AIR:WCD:HUMI"));
 echo '</table>';
 
 echo '<br>';
 
-// BH2 Conditions _____________________________________________________________
+// AFT Conditions _____________________________________________________________
 echo '<table border="1" width="360" cellspacing="0" cellpadding="0" align="left">';
-echo '<caption><br>BH2 MPPC Conditions</caption>';
+echo '<caption><br>AFT MPPC Conditions</caption>';
 echo '<tr>';
 echo '<td align="center" width="240">Position</td>';
 echo '<td align="center" width="120">Temp.(°C)</td>';
 echo '</tr>';
-print(caget_bh2("BH2-8D", "BH2:8D:TEMP"));
-print(caget_bh2("BH2-8U", "BH2:8U:TEMP"));
-print(caget_bh2("BH2-1D", "BH2:1D:TEMP"));
-print(caget_bh2("BH2-1U", "BH2:1U:TEMP"));
+print(caget_bh2("AFT-X-U1", "AFT:X-U1:TEMP"));
+print(caget_bh2("AFT-X-U2", "AFT:X-U2:TEMP"));
+print(caget_bh2("AFT-Y-U", "AFT:Y-U:TEMP"));
+print(caget_bh2("AFT-Y-D", "AFT:Y-D:TEMP"));
+print(caget_bh2("AFT-X-D1", "AFT:X-D1:TEMP"));
+print(caget_bh2("AFT-X-D2", "AFT:X-D2:TEMP"));
 echo '</table>';
 
 //BGO Temp.------------------------------------------------------------------

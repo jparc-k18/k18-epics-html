@@ -32,9 +32,10 @@ print<<<EOF
    <li><a href="magnet.php">Magnets</a></li>
    <li><a href="separator.php">Separators</a> (<a href="separator.php?sound=on">w/alarm</a>)</li>
    <li><a href="slit.php">Beam Slits</a></li>
-   <li><a href="temp.php">Air Conditions</a></li>
+   <li><a href="air.php">Air Conditions</a></li>
    <li><a href="gas.php">Gas Conditions</a></li>
    <li><a href="mppc.php">MPPC Bias Control</a></li>
+   <li><a href="v895.php">CAEN V895 Discri.</a></li>
    <!-- <li><a href="shs.php">Hyperon Spectrometer</a></li> -->
    </ul>
    <ul class="sidemenu">
@@ -64,18 +65,18 @@ print<<<EOF
        <li><a href="caenhv.php?board=Mod. A7030D&desc=Neg. 3KV 1mA&host=192.168.30.92&type=SY2527&crate=4&slot=0&maxch=12">Slot#0 (SDC345)</a></li>
      </ul>
    </li>
-     <!--
-   <li> caenhv5
-     <ul>
-       <li><a href="caenhv.php?board=Mod. A1526&desc=Neg. 15KV 1mA&host=192.168.30.15&type=SY5527&crate=5&slot=0&maxch=6">Slot#0 (HypTPC)</a></li>
-     </ul>
-     -->
-   </li>
+
+   <!-- <li> caenhv5 -->
+   <!--   <ul> -->
+   <!--     <li><a href="caenhv.php?board=Mod. A1536D&desc=Pos. 3KV 1mA&host=192.168.30.15&type=SY5527&crate=5&slot=0&maxch=12">Slot#0 (E90SAC)</a></li> -->
+   <!--     <li><a href="caenhv.php?board=Mod. A1733&desc=Neg. 3KV 3mA&host=192.168.30.15&type=SY5527&crate=5&slot=3&maxch=12">Slot#0 (E72T1/T2)</a></li> -->
+   <!--   </ul> -->
+   <!-- </li> -->
      <!-- <li><a href="archive.php">Archive</a></li> -->
    </ul>
 EOF;
 echo '<br/><br/>';
 /* echo '&ensp;&ensp;&ensp;<a href="print_epics.php" target="_blank">print epics sheet</a>'; */
 echo '<br/><br/>';
-echo '&ensp;&ensp;&ensp;<a href="http://k18server.intra.j-parc.jp/e42">back</a>';
+echo '&ensp;&ensp;&ensp;<a href="http://k18server2.intra.j-parc.jp/">back</a>';
 ?>

@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html>
 <head>
-<title>K1.8 status temp</title>
+<title>K1.8 status air</title>
 <link rel="stylesheet" type="text/css" href="body.css">
    <script src="http://ajax.googleapis.com/ajax/libs/jquery/3.3.1/jquery.min.js"></script>
    </head>
@@ -19,7 +19,7 @@
    <script type="text/javascript">
    function showTable(){
    $.ajax({
-     url: 'php/make_temp_table.php'
+     url: 'php/make_air_table.php'
 	 })
    .then(
 	 function(html){
