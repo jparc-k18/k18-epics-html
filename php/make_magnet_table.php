@@ -52,7 +52,7 @@ putenv("EPICS_CA_ADDR_LIST=192.153.109.232");
 // K18 and ALine Magnet _______________________________________________________
 function caget_aline_magnet_table($PV, $NAME="none")
 {
-  exec("caget -w 0.1 -f 1 -t HDPS:A$PV:SETD_MON", $val1, $ret1);
+  exec("caget -w 0.1 -f 1 -t HDPS:A$PV:CSET", $val1, $ret1);
   exec("caget -w 0.1 -f 1 -t HDPS:A$PV:CMON", $val2, $ret2);
   exec("caget -w 0.1 -s -t HDPS:A$PV:POL",  $val3, $ret3);
 
@@ -106,10 +106,38 @@ function caget_k18_magnet_table($PV)
   return $out;
 }
 
+//_____________________________________________________________________________
+function caget_s2s_magnet_table($PV)
+{
+  exec("caget -w 0.1 -f 1 -t HDPS:S2S$PV:CSET", $val1, $ret1);
+  exec("caget -w 0.1 -f 1 -t HDPS:S2S$PV:CMON", $val2, $ret2);
+  exec("caget -w 0.1 -s -t HDPS:S2S$PV:POL",  $val3, $ret3);
+
+  $out  = '<tr>';
+  $out .= '<td align="center" width="31%">S2S'.$PV.'</td>';
+  if($ret1==0){
+    $out .= '<td align="center" width="23%">'.$val1[0].'</td>';
+  }else{
+    $out .= '<td align="center" width="23%">n/a</td>';
+  }
+  if($ret2==0){
+    $out .= '<td align="center" width="23%">'.$val2[0].'</td>';
+  }else{
+    $out .= '<td align="center" width="23%">n/a</td>';
+  }
+  if($ret3==0){
+    $out .= '<td align="center" width="23%">'.$val3[0].'</td>';
+  }else{
+    $out .= '<td align="center" width="23%">n/a</td>';
+  }
+  $out .= '</tr>';
+  return $out;
+}
+
 // BLine Magnet _______________________________________________________________
 function caget_bline_magnet_table($PV, $NAME="none")
 {
-  exec("caget -w 0.1 -f 1 -t HDPS:B$PV:SETD", $val1, $ret1);
+  exec("caget -w 0.1 -f 1 -t HDPS:B$PV:CSET", $val1, $ret1);
   exec("caget -w 0.1 -f 1 -t HDPS:B$PV:CMON", $val2, $ret2);
   exec("caget -w 0.1 -s -t HDPS:B$PV:POL", $val3, $ret3);
 
@@ -177,6 +205,9 @@ print(caget_k18_magnet_table("D4"));
 print(caget_k18_magnet_table("D4S"));
 print(caget_k18_magnet_table("Q12"));
 print(caget_k18_magnet_table("Q13"));
+print(caget_s2s_magnet_table("Q1"));
+print(caget_s2s_magnet_table("Q2"));
+print(caget_s2s_magnet_table("D1"));
 
 echo '</table>';
 
