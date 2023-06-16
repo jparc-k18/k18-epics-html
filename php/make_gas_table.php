@@ -13,7 +13,7 @@ function caget_gas_table($NAME, $PV1)
   $out  = '<tr>';
   $out .= '<td align="center" width="30%">'.$NAME.'</td>';
   if($ret1==0){
-    $out .= '<td align="center" width="70%">'.$subval1[0].'</td>';
+    $out .= '<td align="center" width="70%">'.$subval1[1].'</td>';
   }else{
     $out .= '<td align="center" width="70%">n/a</td>';
   }

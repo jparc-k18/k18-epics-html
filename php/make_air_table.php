@@ -177,6 +177,7 @@ print(caget_bh2("AFT-Y-U", "AFT:Y-U:TEMP"));
 print(caget_bh2("AFT-Y-D", "AFT:Y-D:TEMP"));
 print(caget_bh2("AFT-X-D1", "AFT:X-D1:TEMP"));
 print(caget_bh2("AFT-X-D2", "AFT:X-D2:TEMP"));
+print(caget_bh2("AFT-AIR", "AFT:AIR:TEMP"));
 echo '</table>';
 
 //BGO Temp.------------------------------------------------------------------
