@@ -35,13 +35,13 @@ print<<<EOF
    <li><a href="air.php">Air Conditions</a></li>
    <li><a href="gas.php">Gas Conditions</a></li>
    <li><a href="mppc.php">MPPC Bias Control</a></li>
-   <li><a href="v895.php">CAEN V895 Discri.</a></li>
+   <li><a href="v895.php">Discri. threshold</a></li>
    <!-- <li><a href="shs.php">Hyperon Spectrometer</a></li> -->
    </ul>
    <ul class="sidemenu">
    <li> caenhv1
      <ul>
-       <li><a href="caenhv.php?board=Mod. A1733&desc=Neg. 4KV 2mA&host=192.168.30.10&type=SY2527&crate=1&slot=3&maxch=12">Slot#3 (RC)</a></li>
+       <!-- <li><a href="caenhv.php?board=Mod. A1733&desc=Neg. 4KV 2mA&host=192.168.30.10&type=SY2527&crate=1&slot=3&maxch=12">Slot#3 (RC)</a></li> -->
      </ul>
    </li>
    <li> caenhv2
@@ -76,7 +76,7 @@ print<<<EOF
    </ul>
 EOF;
 echo '<br/><br/>';
-/* echo '&ensp;&ensp;&ensp;<a href="print_epics.php" target="_blank">print epics sheet</a>'; */
+echo '&ensp;&ensp;&ensp;<a href="print_epics.php" target="_blank">print epics sheet</a>';
 echo '<br/><br/>';
 echo '&ensp;&ensp;&ensp;<a href="http://k18server2.intra.j-parc.jp/">back</a>';
 ?>

@@ -20,7 +20,32 @@ function caget_v895($HOST, $ADDR, $CH, $NAME, $PV)
   return $out;
 }
 
-// Air Conditions _____________________________________________________________
+function caget_pmx($NAME)
+{
+  $ret1=1;
+  $PV1 = "PMX:".$NAME.":VMON";
+  if($PV1 !="") exec("caget -w 1 -f 4 -t $PV1", $val1, $ret1);
+  $subval1 = explode(" ",$val1[0]);
+  $PV2 = "PMX:".$NAME.":IMON";
+  if($PV2 !="") exec("caget -w 1 -f 4 -t $PV2", $val2, $ret2);
+  $subval2 = explode(" ",$val2[0]);
+  $out  = '<tr>';
+  $out .= '<td align="center" width="20%">'.$NAME.'</td>';
+  if($ret1==0){
+    $out .= '<td align="center" width="40%">'.$subval1[1].'</td>';
+  }else{
+    $out .= '<td align="center" width="40%">n/a</td>';
+  }
+  if($ret2==0){
+    $out .= '<td align="center" width="40%">'.$subval2[1].'</td>';
+  }else{
+    $out .= '<td align="center" width="40%">n/a</td>';
+  }
+  $out .= '</tr>';
+  return $out;
+}
+
+// V895 Conditions _____________________________________________________________
 echo '<table border="1" width="600" cellspacing="0" cellpadding="0" align="left">';
 echo '<caption>CAEN V895 VME Discri.</caption>';
 echo '<tr>';
@@ -46,4 +71,16 @@ print(caget_v895("ctrl2", "0xdc10", "ch11", "WC-12", "CAENV895:CTRL2:CH12"));
 print(caget_v895("ctrl2", "0xdc19", "ch0", "AC1-SUM", "CAENV895:CTRL2:CH17"));
 echo '</table>';
 echo '<br>';
+// PMX Conditions _____________________________________________________________
+echo '<table border="1" width="500" cellspacing="0" cellpadding="0" align="left">';
+echo '<caption>PMX Discri.</caption>';
+echo '<tr>';
+echo '<td align="center" width="20%">Device</td>';
+echo '<td align="center" width="40%">VMon [V]</td>';
+echo '<td align="center" width="40%">IMon [A]</td>';
+echo '</tr>';
+print(caget_pmx("SDC3"));
+print(caget_pmx("SDC4"));
+print(caget_pmx("SDC5"));
+echo '</table>';
 ?>

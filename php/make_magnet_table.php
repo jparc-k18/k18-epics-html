@@ -5,9 +5,9 @@ require "putenv.php";
 function caget_field_table($PV)
 {
   if($PV=="SHS"){
-    exec("caget -w 1 -f 6 -t $PV:FLD:HALL", $val1, $ret1);
+    exec("caget -w 0.1 -f 6 -t $PV:FLD:HALL", $val1, $ret1);
   }else{
-    exec("caget -w 1 -f 6 -t K18MAG:$PV:FLD", $val1, $ret1);
+    exec("caget -w 0.1 -f 6 -t K18MAG:$PV:FLD", $val1, $ret1);
   }
   $out  = '<tr>';
   $out .= '<td align="center" width="30%">'.$PV.'</td>';
@@ -18,7 +18,7 @@ function caget_field_table($PV)
   }
 
   // if($PV=="KURAMA"){
-  //   exec("caget -w 1 -f 3 -t $PV:CUR", $val2, $ret2);
+  //   exec("caget -w 0.1 -f 3 -t $PV:CUR", $val2, $ret2);
   //   if($ret2==0){
   //     $out .= '<td align="center" width="20%">'.$val2[0].'</td>';
   //   }else{
@@ -52,9 +52,9 @@ putenv("EPICS_CA_ADDR_LIST=192.153.109.232");
 // K18 and ALine Magnet _______________________________________________________
 function caget_aline_magnet_table($PV, $NAME="none")
 {
-  exec("caget -w 1 -f 1 -t HDPS:A$PV:SETD_MON", $val1, $ret1);
-  exec("caget -w 1 -f 1 -t HDPS:A$PV:CMON", $val2, $ret2);
-  exec("caget -w 1 -s -t HDPS:A$PV:POL",  $val3, $ret3);
+  exec("caget -w 0.1 -f 1 -t HDPS:A$PV:SETD_MON", $val1, $ret1);
+  exec("caget -w 0.1 -f 1 -t HDPS:A$PV:CMON", $val2, $ret2);
+  exec("caget -w 0.1 -s -t HDPS:A$PV:POL",  $val3, $ret3);
 
   $out  = '<tr>';
   if($NAME=="none"){ $NAME=$PV; }
@@ -81,9 +81,9 @@ function caget_aline_magnet_table($PV, $NAME="none")
 //_____________________________________________________________________________
 function caget_k18_magnet_table($PV)
 {
-  exec("caget -w 1 -f 1 -t HDPS:K18$PV:SETD_MON", $val1, $ret1);
-  exec("caget -w 1 -f 1 -t HDPS:K18$PV:CMON", $val2, $ret2);
-  exec("caget -w 1 -s -t HDPS:K18$PV:POL",  $val3, $ret3);
+  exec("caget -w 0.1 -f 1 -t HDPS:K18$PV:SETD_MON", $val1, $ret1);
+  exec("caget -w 0.1 -f 1 -t HDPS:K18$PV:CMON", $val2, $ret2);
+  exec("caget -w 0.1 -s -t HDPS:K18$PV:POL",  $val3, $ret3);
 
   $out  = '<tr>';
   $out .= '<td align="center" width="31%">'.$PV.'</td>';
@@ -109,9 +109,9 @@ function caget_k18_magnet_table($PV)
 // BLine Magnet _______________________________________________________________
 function caget_bline_magnet_table($PV, $NAME="none")
 {
-  exec("caget -w 1 -f 1 -t HDPS:B$PV:SETD", $val1, $ret1);
-  exec("caget -w 1 -f 1 -t HDPS:B$PV:CMON", $val2, $ret2);
-  exec("caget -w 1 -s -t HDPS:B$PV:POL", $val3, $ret3);
+  exec("caget -w 0.1 -f 1 -t HDPS:B$PV:SETD", $val1, $ret1);
+  exec("caget -w 0.1 -f 1 -t HDPS:B$PV:CMON", $val2, $ret2);
+  exec("caget -w 0.1 -s -t HDPS:B$PV:POL", $val3, $ret3);
 
   $out  = '<tr>';
   if($NAME=="none"){ $NAME=$PV; }
