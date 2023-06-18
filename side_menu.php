@@ -36,6 +36,7 @@ print<<<EOF
    <li><a href="gas.php">Gas Conditions</a></li>
    <li><a href="mppc.php">MPPC Bias Control</a></li>
    <li><a href="v895.php">Discri. threshold</a></li>
+   <li><a href="daq.php">Trigger</a></li>
    <!-- <li><a href="shs.php">Hyperon Spectrometer</a></li> -->
    </ul>
    <ul class="sidemenu">
