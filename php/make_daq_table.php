@@ -53,7 +53,7 @@ function caget_trigger_table()
     if($i%2==0){
       if($array[1] == "ON"){
 	$on = 1;
-	$out .= '<td align="center" width="20%" style="color: red;">'.$array[1].'</td>';
+	$out .= '<td align="center" width="20%" style="font-weight: bold; color: green;">'.$array[1].'</td>';
       }
       if($array[1] == "OFF"){
 	$on = 0;
@@ -79,12 +79,13 @@ function caget_trigger_table()
 
   // Clock
   $array = explode(" ",
-		   str_replace("       ", " ",
-			       str_replace("\t", " ", str_replace("       ", " ", $val[19]))));
+		   str_replace("  ", " ",
+			       str_replace("       ", " ",
+					   str_replace("\t", " ", str_replace("       ", " ", $val[19])))));
   $out .= '<tr>';
   $out .= '<td align="center" width="30%">'.$array[0].'</td>';
   if($array[1] == "ON"){
-    $out .= '<td align="center" width="20%">'.$array[1].'</td>';
+    $out .= '<td align="center" width="20%" style="font-weight: bold; color: green;">'.$array[1].'</td>';
     $out .= '<td align="center" width="28%">'.$array[2].'</td>';
     $out .= '<td align="center" width="22%">spill '.$array[3].'</td>';
   }else{
@@ -102,7 +103,7 @@ function caget_trigger_table()
   $out .= '<tr>';
   $out .= '<td align="center" width="30%">'.$array[0].'</td>';
   if($array[1] == "ON"){
-    $out .= '<td align="center" width="20%">'.$array[1].'</td>';
+    $out .= '<td align="center" width="20%" style="font-weight: bold; color: green;">'.$array[1].'</td>';
     $out .= '<td align="center" width="28%">'.$array[2].'</td>';
     $out .= '<td align="center" width="22%">spill '.$array[3].'</td>';
   }else{
