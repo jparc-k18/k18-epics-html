@@ -72,12 +72,48 @@ function caget_mppc_table($NAME, $IP, $DEVICE, $N)
   return $out;
 }
 
+function caget_mppc_kikusui_table($NAME, $N)
+{
+  $out .= '<table border="1" width="700" cellspacing="0" cellpadding="0" align="top">';
+  $out .= '<caption>MPPC Bias Control<br>' .$NAME. '</caption>';
+  $out .= '<tr>';
+  $out .= '<td align="center" width="10%">CH</td>';
+  $out .= '<td align="center" width="15%">Device</td>';
+  $out .= '<td align="center" width="15%">Power</td>';
+  $out .= '<td align="center" width="20%">VSet(V)</td>';
+  $out .= '<td align="center" width="20%">VMon(V)</td>';
+  $out .= '<td align="center" width="20%">IMon(mA)</td>';
+  $out .= '</tr>';
+  for($i = 1; $i<=$N; $i++){
+    $out .= '<tr>';
+    $out .= '<td align="center" width="10%">'.$i.'</td>';
+    $out .= '<td align="center" width="15%">'  .$NAME.'-HV' .$i. '</td>';
+    $state = get_state("MPPC:$NAME:CH$i:STAT");
+    if($state == "ON"){
+      $out .= '<td align="center" bgcolor="red" width="15%">'.$state.'</td>';
+      if($state == "NOUPDATE"){
+	$out .= '<td align="center" bgcolor="yellow" width="15%">'.$state.'</td>';
+      }
+    }else if($state == "UNKOWN"){
+      $out .= '<td align="center" bgcolor="gray" width="15%">'.$state.'</td>';
+    }else{
+      $out .= '<td align="center" width="10%">'.$state.'</td>';
+    }
+    $out .= '<td align="center" width="20%">'.caget_mppc("MPPC:$NAME:CH$i:VSET").'</td>';
+    $out .= '<td align="center" width="20%">'.caget_mppc("MPPC:$NAME:CH$i:VMON").'</td>';
+    $out .= '<td align="center" width="20%">'.caget_mppc("MPPC:$NAME:CH$i:IMON").'</td>';
+    $out .= '</tr>';
+  }
+  $out .= '</table>';
+  $out .= '<br>';
+   $out .= '<br>';
+  return $out;
+  }
+
 // MPPC Bias Control ------------------------------------------------------------------
 print(caget_mppc_table("BFT", "192.168.30.81",
 		       array("BFT-U", "BFT-D"), 2));
-print(caget_mppc_table("AFT", "192.168.30.80",
-		       array("AFT-X1-3", "AFT-Y1-3", "AFT-X4-6", "AFT-X4-6",
-			     "AFT-X7-9", "AFT-Y7-9"), 6));
+print(caget_mppc_kikusui_table("AFT", 4));
  /* print(caget_mppc_table("SFT", "192.168.30.80",
 /* 		       array("SFT-X", "SFT-UV", "PiID", "SCH 01-32", */
 /* 			     "SCH 33-64", "FHT1-UD", "FHT2-U", "FHT2-D"), 8)); */

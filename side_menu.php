@@ -35,7 +35,7 @@ print<<<EOF
    <li><a href="air.php">Air Conditions</a></li>
    <li><a href="gas.php">Gas Conditions</a></li>
    <li><a href="mppc.php">MPPC Bias Control</a></li>
-   <li><a href="v895.php">Discri. threshold</a></li>
+   <li><a href="v895.php">V895 and PMX</a></li>
    <li><a href="daq.php">Trigger</a></li>
    <!-- <li><a href="shs.php">Hyperon Spectrometer</a></li> -->
    </ul>
@@ -55,7 +55,7 @@ print<<<EOF
    </li>
    <li> caenhv3
      <ul>
-       <li><a href="caenhv.php?board=Mod. A7435S&desc=Neg. 3.5KV 3.5mA&host=192.168.30.12&type=SY1527&crate=3&slot=3&maxch=24">Slot#3 (TOF-U)</a></li>
+       <li><a href="caenhv.php?board=Mod. A7435S&desc=Neg. 3.5KV 3.5mA&host=192.168.30.12&type=SY1527&crate=3&slot=2&maxch=24">Slot#2 (TOF-U)</a></li>
        <li><a href="caenhv.php?board=Mod. A1535&desc=Neg. 3.5KV 3mA&host=192.168.30.12&type=SY1527&crate=3&slot=6&maxch=24">Slot#6 (TOF-D)</a></li>
        <li><a href="caenhv.php?board=Mod. A1535&desc=Neg. 3.5KV 3mA&host=192.168.30.12&type=SY1527&crate=3&slot=9&maxch=24">Slot#9 (WC-U)</a></li>
        <li><a href="caenhv.php?board=Mod. A7435S&desc=Neg. 3.5KV 3.5mA&host=192.168.30.12&type=SY1527&crate=3&slot=13&maxch=24">Slot#13 (WC-D)</a></li>

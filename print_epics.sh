@@ -39,7 +39,7 @@ target=(
   "make_caenhv_table.php?board=Mod._A1832&desc=Neg._6kV_200uA&host=192.168.30.11&type=SY2527&crate=2&slot=0&maxch=12"
   "make_caenhv_table.php?board=Mod._A1535&desc=Pos._3.5kV_3mA&host=192.168.30.11&type=SY2527&crate=2&slot=2&maxch=24"
   "make_caenhv_table.php?board=Mod._A1832&desc=Neg._6kV_200uA&host=192.168.30.11&type=SY2527&crate=2&slot=6&maxch=12"
-  "make_caenhv_table.php?board=Mod._A7435S&desc=Neg._3.5kV_3.5mA&host=192.168.30.12&type=SY1527&crate=3&slot=3&maxch=24"
+  "make_caenhv_table.php?board=Mod._A7435S&desc=Neg._3.5kV_3.5mA&host=192.168.30.12&type=SY1527&crate=3&slot=2&maxch=24"
   "make_caenhv_table.php?board=Mod._A1535&desc=Neg._3.5kV_3mA&host=192.168.30.12&type=SY1527&crate=3&slot=6&maxch=24"
   "make_caenhv_table.php?board=Mod._A1535&desc=Neg._3.5kV_3mA&host=192.168.30.12&type=SY1527&crate=3&slot=9&maxch=24"
   "make_caenhv_table.php?board=Mod._A7435S&desc=Neg._3.5kV_3.5mA&host=192.168.30.12&type=SY1527&crate=3&slot=13&maxch=24"
@@ -123,12 +123,12 @@ pdfcrop --margins "$margins" /tmp/tmp_c05-c06.pdf /tmp/tmp_c05-c06.pdf \
 pdfcrop --margins "$margins" /tmp/tmp_c13-c16.pdf /tmp/tmp_c13-c16.pdf \
 	>$stdout 2>$stderr
 
-for pdf in c00-c01 c02
-do
-  rot=90
-  mogrify -rotate $rot -density $density -colorspace RGB \
-	  /tmp/tmp_$pdf.pdf >$stdout 2>$stderr
-done
+# for pdf in c00-c01 c02
+# do
+#   rot=90
+#   mogrify -rotate $rot -density $density -colorspace RGB \
+# 	  /tmp/tmp_$pdf.pdf >$stdout 2>$stderr
+# done
 
 pdfunite  \
 	/tmp/tmp_c00-c01.pdf \
@@ -157,6 +157,8 @@ pdfcrop --margins "5 5" /tmp/tmp_out.pdf \
 #mv /tmp/tmp_out-crop.pdf /tmp/$output
 echo
 echo "Print /tmp/$output"
-lpr -o landscape -o number-up=16 -o fit-to-page /tmp/tmp_out-crop.pdf #$output
-# lpr -o fit-to-page $output
+# lpr -o landscape -o number-up=16 -o fit-to-page /tmp/tmp_out-crop.pdf #$output
+lpr -o landscape -o number-up=6 -o fit-to-page -o nopdfAutoRotate \
+    /tmp/tmp_out-crop.pdf #$output
+# # lpr -o fit-to-page $output
 rm -f tmp_*.pdf # $output

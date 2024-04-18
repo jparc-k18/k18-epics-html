@@ -73,14 +73,16 @@ echo '</table>';
 echo '<br>';
 // PMX Conditions _____________________________________________________________
 echo '<table border="1" width="500" cellspacing="0" cellpadding="0" align="left">';
-echo '<caption>PMX Discri.</caption>';
+echo '<caption>PMX SDCout Discri and HBX LSO HV.</caption>';
 echo '<tr>';
 echo '<td align="center" width="20%">Device</td>';
 echo '<td align="center" width="40%">VMon [V]</td>';
-echo '<td align="center" width="40%">IMon [A]</td>';
+echo '<td align="center" width="40%">IMon [mA]</td>';
 echo '</tr>';
 print(caget_pmx("SDC3"));
 print(caget_pmx("SDC4"));
 print(caget_pmx("SDC5"));
+print(caget_pmx("LSO1"));
+print(caget_pmx("LSO2"));
 echo '</table>';
 ?>

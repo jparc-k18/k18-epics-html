@@ -5,8 +5,8 @@ function caget_ifhv_table()
 {
   exec("caget -w 1 -f 1 -t SLIT:IFH:LEFT", $val1, $ret1);
   exec("caget -w 1 -f 1 -t SLIT:IFH:RIGHT", $val2, $ret2);
-  exec("caget -w 1 -f 1 -t SLIT:IFV:UPPER", $val3, $ret3);
-  exec("caget -w 1 -f 1 -t SLIT:IFV:LOWER", $val4, $ret4);
+  exec("caget -w 1 -f 2 -t SLIT:IFV:UPPER", $val3, $ret3);
+  exec("caget -w 1 -f 2 -t SLIT:IFV:LOWER", $val4, $ret4);
 
   $out  = '<tr>';
   if($ret1==0){

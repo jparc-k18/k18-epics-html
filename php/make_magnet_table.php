@@ -32,7 +32,7 @@ function caget_field_table($PV)
 }
 
 echo '<table border="1" width="600" cellspacing="0" cellpadding="0" align="left">';
-echo '<caption>KURAMA and D4 Fields</caption>';
+echo '<caption>S-2S and D4 Fields</caption>';
 echo '<tr>';
 echo '<td align="center" width="30%">Device</td>';
 echo '<td align="center" width="70%">Field (T)</td>';
@@ -81,7 +81,8 @@ function caget_aline_magnet_table($PV, $NAME="none")
 //_____________________________________________________________________________
 function caget_k18_magnet_table($PV)
 {
-  exec("caget -w 0.1 -f 1 -t HDPS:K18$PV:SETD_MON", $val1, $ret1);
+  //exec("caget -w 0.1 -f 1 -t HDPS:K18$PV:SETD_MON", $val1, $ret1);
+  exec("caget -w 0.1 -f 1 -t HDPS:K18$PV:CSET", $val1, $ret1);
   exec("caget -w 0.1 -f 1 -t HDPS:K18$PV:CMON", $val2, $ret2);
   exec("caget -w 0.1 -s -t HDPS:K18$PV:POL",  $val3, $ret3);
 
