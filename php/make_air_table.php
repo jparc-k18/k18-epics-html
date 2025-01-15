@@ -171,13 +171,13 @@ echo '<tr>';
 echo '<td align="center" width="240">Position</td>';
 echo '<td align="center" width="120">Temp.(°C)</td>';
 echo '</tr>';
-print(caget_bh2("AFT-X-U1", "AFT:X-U1:TEMP"));
-print(caget_bh2("AFT-X-U2", "AFT:X-U2:TEMP"));
-print(caget_bh2("AFT-Y-U", "AFT:Y-U:TEMP"));
-print(caget_bh2("AFT-Y-D", "AFT:Y-D:TEMP"));
-print(caget_bh2("AFT-X-D1", "AFT:X-D1:TEMP"));
-print(caget_bh2("AFT-X-D2", "AFT:X-D2:TEMP"));
-print(caget_bh2("AFT-AIR", "AFT:AIR:TEMP"));
+print(caget_bh2("X-U1", "AFT:X_U1:TEMP"));
+print(caget_bh2("X-U2", "AFT:X_U2:TEMP"));
+print(caget_bh2("Y-U", "AFT:Y_U:TEMP"));
+print(caget_bh2("Y-D", "AFT:Y_D:TEMP"));
+print(caget_bh2("X-D1", "AFT:X_D1:TEMP"));
+print(caget_bh2("X-D2", "AFT:X_D2:TEMP"));
+print(caget_bh2("AIR", "AFT:AIR:TEMP"));
 echo '</table>';
 
 //BGO Temp.------------------------------------------------------------------
