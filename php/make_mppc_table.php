@@ -8,7 +8,7 @@ function get_state($PV)
     return 'OFF';
   }else if($ret==0 && $val[0]==1){
     return 'ON';
-  }else if($ret==0 && $val[0]==2){
+  }else if(($ret==0 && $val[0]==2) || ($ret==0 && $val[0]==-1)){
     return 'NOUPDATE';
   }else{
     return 'UNKNOWN';

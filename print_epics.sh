@@ -1,5 +1,10 @@
 #!/bin/sh
 
+###
+sudo -u sks ssh 192.168.30.198 ./k18epics_html/print_epics.sh
+exit
+###
+
 set -e
 
 stdout=/dev/null
@@ -158,7 +163,9 @@ pdfcrop --margins "5 5" /tmp/tmp_out.pdf \
 echo
 echo "Print /tmp/$output"
 # lpr -o landscape -o number-up=16 -o fit-to-page /tmp/tmp_out-crop.pdf #$output
-lpr -o landscape -o number-up=6 -o fit-to-page -o nopdfAutoRotate \
+
+lpr -o media=a4 -o landscape -o number-up=6 -o fit-to-page -o nopdfAutoRotate \
     /tmp/tmp_out-crop.pdf #$output
+
 # # lpr -o fit-to-page $output
 rm -f tmp_*.pdf # $output
