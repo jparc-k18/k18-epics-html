@@ -156,7 +156,8 @@ echo '<td align="center" width="20%">Humi.(%)</td>';
 echo '<td align="center" width="20%">Dew point temp.(°C)</td>';
 echo '</tr>';
 print(caget_air_table_tr700w("BFT Tent", "AIR:BFT_TENT:TEMP", "AIR:BFT_TENT:HUMI"));
-print(caget_air_table_tr700w("BH2 Tent", "AIR:BH2_RACK:TEMP", "AIR:BH2_RACK:HUMI"));
+//print(caget_air_table_tr700w("BH2 Tent", "AIR:BH2_RACK:TEMP", "AIR:BH2_RACK:HUMI"));
+print(caget_air_table_tr700w("HBXX frame", "AIR:BH2_RACK:TEMP", "AIR:BH2_RACK:HUMI"));
 print(caget_air_table_tr72nw_socket("Trigger Rack", "AIR:TRG_RACK:TEMP", "AIR:TRG_RACK:HUMI"));
 print(caget_air_table_tr700w("WC Up", "AIR:WCU:TEMP", "AIR:WCU:HUMI"));
 print(caget_air_table_tr700w("WC Down", "AIR:WCD:TEMP", "AIR:WCD:HUMI"));
@@ -164,21 +165,22 @@ echo '</table>';
 
 echo '<br>';
 
-// AFT Conditions _____________________________________________________________
-echo '<table border="1" width="360" cellspacing="0" cellpadding="0" align="left">';
-echo '<caption><br>AFT MPPC Conditions</caption>';
-echo '<tr>';
-echo '<td align="center" width="240">Position</td>';
-echo '<td align="center" width="120">Temp.(°C)</td>';
-echo '</tr>';
-print(caget_bh2("X-U1", "AFT:X_U1:TEMP"));
-print(caget_bh2("X-U2", "AFT:X_U2:TEMP"));
-print(caget_bh2("Y-U", "AFT:Y_U:TEMP"));
-print(caget_bh2("Y-D", "AFT:Y_D:TEMP"));
-print(caget_bh2("X-D1", "AFT:X_D1:TEMP"));
-print(caget_bh2("X-D2", "AFT:X_D2:TEMP"));
-print(caget_bh2("AIR", "AFT:AIR:TEMP"));
-echo '</table>';
+// // AFT Conditions _____________________________________________________________
+// echo '<table border="1" width="360" cellspacing="0" cellpadding="0" align="left">';
+// echo '<caption><br>AFT MPPC Conditions</caption>';
+// echo '<tr>';
+// echo '<td align="center" width="240">Position</td>';
+// echo '<td align="center" width="120">Temp.(°C)</td>';
+// echo '</tr>';
+// print(caget_bh2("X-U1", "AFT:X_U1:TEMP"));
+// print(caget_bh2("X-U2", "AFT:X_U2:TEMP"));
+// print(caget_bh2("Y-U", "AFT:Y_U:TEMP"));
+// print(caget_bh2("Y-D", "AFT:Y_D:TEMP"));
+// print(caget_bh2("X-D1", "AFT:X_D1:TEMP"));
+// print(caget_bh2("X-D2", "AFT:X_D2:TEMP"));
+// print(caget_bh2("AIR", "AFT:AIR:TEMP"));
+// echo '</table>';
+
 
 //BGO Temp.------------------------------------------------------------------
 /* echo '<table border="1" width="360" cellspacing="0" cellpadding="0" align="left">'; */

@@ -87,7 +87,7 @@ function caget_mppc_kikusui_table($NAME, $N)
   for($i = 1; $i<=$N; $i++){
     $out .= '<tr>';
     $out .= '<td align="center" width="10%">'.$i.'</td>';
-    $out .= '<td align="center" width="15%">'  .$NAME.'-HV' .$i. '</td>';
+    $out .= '<td align="center" width="15%">'.'RC-HV' .$i. '</td>';
     $state = get_state("MPPC:$NAME:CH$i:STAT");
     if($state == "ON"){
       $out .= '<td align="center" bgcolor="red" width="15%">'.$state.'</td>';

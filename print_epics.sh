@@ -1,7 +1,9 @@
 #!/bin/sh
 
 ###
-sudo -u sks ssh 192.168.30.198 ./k18epics_html/print_epics.sh
+#sudo -u sks ssh 192.168.30.198 ./k18epics_html/print_epics.sh
+sudo -u sks ssh 192.168.30.198 ./k18epics_html/print_epics_old.sh
+# sudo -u sks ssh 192.168.30.198 ./k18epics_html/print_epics_tmp.sh
 exit
 ###
 

@@ -43,13 +43,17 @@ print<<<EOF
    <li> caenhv1
      <ul>
        <!-- <li><a href="caenhv.php?board=Mod. A1733&desc=Neg. 4KV 2mA&host=192.168.30.10&type=SY2527&crate=1&slot=3&maxch=12">Slot#3 (RC)</a></li> -->
+       <li><a href="caenhv.php?board=Mod. A1733&desc=Neg. 3KV 3mA&host=192.168.30.10&type=SY2527&crate=1&slot=4&maxch=12">Slot#4 (SAC)</a></li>
+       <li><a href="caenhv.php?board=Mod. A1536D&desc=Pos. 3KV 1mA&host=192.168.30.10&type=SY2527&crate=1&slot=5&maxch=12">Slot#5 (SAC)</a></li>
      </ul>
    </li>
    <li> caenhv2
      <ul>
-       <li><a href="caenhv.php?board=Mod. A1832&desc=Neg. 6KV 200uA&host=192.168.30.11&type=SY2527&crate=2&slot=0&maxch=12">Slot#0 (SDC12)</a></li>
-       <li><a href="caenhv.php?board=Mod. A1535&desc=Pos. 3.5KV 3mA&host=192.168.30.11&type=SY2527&crate=2&slot=2&maxch=24">Slot#2 (SAC)</a></li>
+       <li><a href="caenhv.php?board=Mod. A1832&desc=Neg. 6KV 200uA&host=192.168.30.11&type=SY2527&crate=2&slot=0&maxch=12">Slot#0 (SDC2)</a></li>
+       <li><a href="caenhv.php?board=Mod. A1535&desc=Pos. 3.5KV 3mA&host=192.168.30.11&type=SY2527&crate=2&slot=2&maxch=24">Slot#2 (BAC)</a></li>
        <li><a href="caenhv.php?board=Mod. A1832&desc=Neg. 6KV 200uA&host=192.168.30.11&type=SY2527&crate=2&slot=6&maxch=12">Slot#6 (BC34)</a></li>
+       <li><a href="caenhv.php?board=Mod. A1733&desc=Neg. 4KV   2mA&host=192.168.30.11&type=SY2527&crate=2&slot=10&maxch=12">Slot#10 (SDC1)</a></li>
+       <li><a href="caenhv.php?board=Mod. A7435S&desc=Neg. 3.5KV 3.5mA&host=192.168.30.11&type=SY2527&crate=2&slot=14&maxch=24">Slot#14 (E75BAC)</a></li>
      <!-- <li><a href="caenhv.php?board=Mod. A1535&desc=Neg. 3.5KV 3mA&host=192.168.30.11&type=SY2527&crate=2&slot=13&maxch=24">Slot#13 (BH2)</a></li> -->
      </ul>
    </li>
